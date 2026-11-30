@@ -1,4 +1,4 @@
 {
-  "description": "Hand-curated per-vote overrides. Keys are '<year>-<roll>' (e.g. '2025-123'). Any of impact (1-5), likelihood (1-5), domain, and note may be set; unspecified fields keep their computed values. Overrides always win over the keyword rubric.",
+  "description": "Hand-curated per-vote overrides. Keys are '<year>-<roll>' (e.g. '2025-123'). Any of position ('Yea' or 'Nay': the progressive position on THIS roll call, overriding curated stances and the benchmark votes), impact (1-5 stakes), likelihood (1-5 consequence), domain, and note may be set; unspecified fields keep their computed values. Overrides always win. Use bill-level config/bill_stances.json for anything that applies to every vote on a measure.",
   "votes": {}
 }

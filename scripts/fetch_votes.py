@@ -8,6 +8,11 @@ The script is incremental: previously fetched votes are cached in
 data/salinas_votes.json and only new roll numbers are requested on re-runs.
 Pass --full to refetch everything (e.g. to pick up vote corrections).
 
+The votes of the progressive benchmark members listed in
+config/benchmarks.json (AOC plus a small bloc) are recorded on every roll call
+under "benchmark_votes". Records that predate a benchmark change are refetched
+automatically, so editing that file needs no --full run.
+
 Only Python stdlib is used.
 """
 
@@ -28,7 +33,9 @@ BIOGUIDE_ID = "S001226"
 MEMBER_NAME = "Andrea Salinas"
 FIRST_YEAR = 2023  # sworn in Jan 3, 2023 (118th Congress)
 BASE_URL = "https://clerk.house.gov/evs/{year}/roll{num:03d}.xml"
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+BENCHMARKS_PATH = ROOT / "config" / "benchmarks.json"
 JSON_PATH = DATA_DIR / "salinas_votes.json"
 CSV_PATH = DATA_DIR / "salinas_votes.csv"
 MAX_WORKERS = 12
@@ -45,6 +52,25 @@ NOT_AVAILABLE_DELAY = 2  # seconds
 class RollNotAvailable(Exception):
     """The Clerk returned a non-roll-call document for this roll number."""
 
+
+def load_benchmark_ids():
+    """Bioguide IDs whose votes are captured alongside Salinas's (primary first)."""
+    if not BENCHMARKS_PATH.exists():
+        return []
+    with open(BENCHMARKS_PATH) as f:
+        cfg = json.load(f)
+    ids = [cfg["primary"]["id"]] if cfg.get("primary") else []
+    ids += [m["id"] for m in cfg.get("bloc", []) if m["id"] not in ids]
+    return ids
+
+
+# Bump when parse_vote_xml starts capturing a new field; older cached records
+# are then refetched automatically on the next incremental run.
+RECORD_SCHEMA = 2
+
+BENCHMARK_IDS = load_benchmark_ids()
+PRIMARY_ID = BENCHMARK_IDS[0] if BENCHMARK_IDS else ""
+
 CSV_COLUMNS = [
     "year",
     "roll",
@@ -55,8 +81,12 @@ CSV_COLUMNS = [
     "bill",
     "question",
     "subject",
+    "amendment_author",
     "vote_type",
     "salinas_vote",
+    "aoc_vote",
+    "bloc_yea",
+    "bloc_nay",
     "dem_yea",
     "dem_nay",
     "dem_present",
@@ -160,6 +190,9 @@ def parse_vote_xml(raw, year, num):
         "bill": normalize_bill(get("legis-num")),
         "question": get("vote-question"),
         "subject": get("vote-desc"),
+        # Amendment votes carry no vote-desc; the sponsor is the only clue.
+        "amendment_num": get("amendment-num"),
+        "amendment_author": get("amendment-author"),
         "vote_type": get("vote-type"),
         "result": get("vote-result"),
     }
@@ -196,17 +229,41 @@ def parse_vote_xml(raw, year, num):
     )
     record["passed"] = "Pass" if record["result"].lower().startswith(("passed", "agreed")) else "Fail"
 
-    # Salinas's individual vote
-    record["salinas_vote"] = ""
+    # Individual votes: Salinas + progressive benchmark members. A member who
+    # was not seated for the roll is recorded as "" so the record is complete.
+    wanted = {BIOGUIDE_ID, *BENCHMARK_IDS}
+    found = {}
     vote_data = root.find("vote-data")
     if vote_data is not None:
         for rv in vote_data.findall("recorded-vote"):
             leg = rv.find("legislator")
-            if leg is not None and leg.get("name-id") == BIOGUIDE_ID:
-                record["salinas_vote"] = (rv.findtext("vote") or "").strip()
-                break
-
+            mid = leg.get("name-id") if leg is not None else None
+            if mid in wanted:
+                found[mid] = (rv.findtext("vote") or "").strip()
+    record["salinas_vote"] = found.get(BIOGUIDE_ID, "")
+    record["benchmark_votes"] = {mid: found.get(mid, "") for mid in BENCHMARK_IDS}
+    add_benchmark_summary(record)
+    record["schema"] = RECORD_SCHEMA
     return record
+
+
+YEA_WORDS = ("Yea", "Aye")
+NAY_WORDS = ("Nay", "No")
+
+
+def add_benchmark_summary(record):
+    """Flat CSV-friendly columns derived from benchmark_votes."""
+    bv = record.get("benchmark_votes", {})
+    record["aoc_vote"] = bv.get(PRIMARY_ID, "")
+    bloc = [v for mid, v in bv.items() if mid != PRIMARY_ID]
+    record["bloc_yea"] = sum(v in YEA_WORDS for v in bloc)
+    record["bloc_nay"] = sum(v in NAY_WORDS for v in bloc)
+
+
+def needs_benchmark_refresh(record):
+    if record.get("schema", 1) < RECORD_SCHEMA:
+        return True
+    return any(mid not in record.get("benchmark_votes", {}) for mid in BENCHMARK_IDS)
 
 
 def sweep_year(year, start_roll, log=print):
@@ -272,8 +329,20 @@ def main():
         by_year_max[v["year"]] = max(by_year_max.get(v["year"], 0), v["roll"])
 
     current_year = datetime.date.today().year
-    all_votes = list(existing)
     added = 0
+
+    # Refetch records captured before the current benchmark roster existed.
+    stale = [v for v in existing if needs_benchmark_refresh(v)]
+    if stale:
+        print(f"Refreshing {len(stale)} roll(s) to capture benchmark votes / new fields...")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+            fresh = list(pool.map(lambda v: fetch_roll(v["year"], v["roll"]), stale))
+        refreshed = {(r["year"], r["roll"]): r for r in fresh if r}
+        existing = [refreshed.get((v["year"], v["roll"]), v) for v in existing]
+        print(f"  +{len(refreshed)} refreshed")
+        added += len(refreshed)
+
+    all_votes = list(existing)
     for year in range(FIRST_YEAR, current_year + 1):
         # Backfill holes below the year's high-water mark, so a roll that failed
         # transiently on an earlier run is not skipped forever.

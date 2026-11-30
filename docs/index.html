@@ -180,6 +180,17 @@ details.tablev th { color: var(--text-secondary); font-weight: 600; }
 .count-note { font-size: 0.78rem; color: var(--text-muted); margin: 2px 0 4px; }
 .dl { font-size: 0.78rem; }
 .dl a { color: var(--series-dem); }
+.vote-item .what { color: var(--text-secondary); font-size: 0.8rem; margin-top: 4px; padding-left: 9px; border-left: 2px solid var(--grid); }
+.vote-item .amend { color: var(--text-muted); font-size: 0.76rem; margin-top: 1px; font-style: italic; }
+.vote-item .aligned { color: var(--delta-good); font-weight: 600; font-size: 0.74rem; }
+.vote-item .misaligned { color: var(--status-critical); font-weight: 600; font-size: 0.74rem; }
+.vote-item .tflag { color: var(--text-primary); background: var(--wash); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; font-size: 0.72rem; }
+.vote-item .src { font-size: 0.74rem; }
+.vote-item .src a { color: var(--series-dem); }
+.kpis.bench .tile { border-left: 3px solid var(--series-dem); }
+.section-label { font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 4px 2px 6px; }
+.domain-row { cursor: pointer; }
+.subtle-list summary { font-size: 0.8rem; color: var(--text-secondary); cursor: pointer; padding: 8px 0 4px; }
 footer { color: var(--text-muted); font-size: 0.75rem; margin-top: 26px; line-height: 1.6; }
 footer a { color: var(--text-secondary); }
 #loading { padding: 40px 0; text-align: center; color: var(--text-muted); }
@@ -191,6 +202,7 @@ footer a { color: var(--text-secondary); }
   <header class="site">
     <h1>Andrea Salinas — House Voting Record</h1>
     <div class="sub">Democrat · Oregon 6th District · Bioguide S001226</div>
+    <div class="sub" style="font-size:.82rem">Benchmarked against Rep. Alexandria Ocasio-Cortez's recorded votes (progressive-bloc fallback) · Zohran Mamdani's platform informs policy stakes</div>
     <div class="meta" id="updated">Loading…</div>
   </header>
 
@@ -208,12 +220,18 @@ footer a { color: var(--text-secondary); }
       <option value="with">Voted with Democrats</option>
       <option value="broke">Broke with Democrats</option>
     </select>
-    <select id="bandFilter" aria-label="Filter by democracy-risk band">
-      <option value="">Risk: all bands</option>
-      <option value="Low">Low</option>
-      <option value="Moderate">Moderate</option>
-      <option value="High">High</option>
-      <option value="Critical">Critical</option>
+    <select id="bandFilter" aria-label="Filter by progressive benchmark">
+      <option value="">Benchmark: all</option>
+      <option value="broke">Broke from benchmark</option>
+      <option value="Critical">Breaks: Critical</option>
+      <option value="High">Breaks: High</option>
+      <option value="Moderate">Breaks: Moderate</option>
+      <option value="Low">Breaks: Low</option>
+      <option value="Aligned">Aligned with benchmark</option>
+      <option value="Not scored">Not scored</option>
+    </select>
+    <select id="domainFilter" aria-label="Filter by policy domain">
+      <option value="">Domain: all</option>
     </select>
     <input type="search" id="search" placeholder="Search bill or subject…" aria-label="Search bill or subject">
   </div>
@@ -226,6 +244,14 @@ footer a { color: var(--text-secondary); }
       <div class="tile"><div class="label">Participation</div><div class="value" id="kPart">–</div><div class="note">of roll calls voted</div></div>
       <div class="tile"><div class="label">Party unity</div><div class="value" id="kUnity">–</div><div class="note">voted with Dem majority</div></div>
       <div class="tile"><div class="label">Broke with party</div><div class="value" id="kBroke">–</div><div class="note">votes against Dem majority</div></div>
+    </section>
+
+    <div class="section-label" id="benchLabel">Progressive benchmark</div>
+    <section class="kpis bench" aria-label="Progressive benchmark statistics">
+      <div class="tile"><div class="label">AOC agreement</div><div class="value" id="kAoc">–</div><div class="note" id="kAocNote">shared Yea/Nay votes</div></div>
+      <div class="tile"><div class="label">Stakes-weighted alignment</div><div class="value" id="kAlign">–</div><div class="note">with the progressive position, weighted by stakes</div></div>
+      <div class="tile"><div class="label">Breaks from benchmark</div><div class="value" id="kBreaks">–</div><div class="note" id="kBreaksNote">votes against the progressive position</div></div>
+      <div class="tile"><div class="label">High / Critical breaks</div><div class="value" id="kHC">–</div><div class="note">stakes × consequence ≥ 10</div></div>
     </section>
 
     <div class="grid2">
@@ -258,21 +284,39 @@ footer a { color: var(--text-secondary); }
       </section>
     </div>
 
-    <div class="grid2">
+    <div class="grid2" id="riskGrid">
       <section class="card">
-        <h2>Democracy-risk matrix</h2>
-        <p class="desc">Institutional impact × how far the measure advanced. Tap a cell to filter the page; tap again to clear.</p>
+        <h2>Progressive-alignment risk matrix</h2>
+        <p class="desc">Each cell counts votes where she broke from the progressive position. Up: stakes of the measure. Right: consequence of her vote (did her side prevail, and how far did that carry the measure). Tap a cell to filter the page; tap again to clear.</p>
         <div id="chMatrix"></div>
         <details class="tablev"><summary>View data table</summary><div class="twrap"></div></details>
       </section>
 
       <section class="card">
-        <h2>Democracy-salient votes</h2>
-        <p class="desc" id="hrDesc"></p>
-        <div class="vote-list" id="hrList"></div>
-        <button class="morebtn" id="hrMore" hidden>Show more</button>
+        <h2>Where she diverges, by policy domain</h2>
+        <p class="desc">Share of benchmarked votes cast with the progressive position, weakest first. Tap a row to filter by that domain.</p>
+        <div id="chDomain"></div>
+        <details class="tablev"><summary>View data table</summary><div class="twrap"></div></details>
       </section>
     </div>
+
+    <section class="card" id="hrCard">
+      <h2>Highest-risk breaks from the progressive benchmark</h2>
+      <p class="desc" id="hrDesc"></p>
+      <div class="vote-list" id="hrList"></div>
+      <button class="morebtn" id="hrMore" hidden>Show more</button>
+    </section>
+
+    <section class="card" id="mtCard">
+      <h2>Titles that hide their substance</h2>
+      <p class="desc" id="mtDesc">Measures whose short title implies a different subject or effect than the bill text, from the curated reading in <code>config/bill_stances.json</code>. Her vote on final passage is shown.</p>
+      <div class="vote-list" id="mtList"></div>
+      <button class="morebtn" id="mtMore" hidden>Show more</button>
+      <details class="subtle-list" id="autoFlagWrap">
+        <summary id="autoFlagSum">Auto-detected: pro-sounding titles the benchmark opposed</summary>
+        <div class="vote-list" id="autoFlagList"></div>
+      </details>
+    </section>
 
     <section class="card">
       <h2>Votes where she broke with Democrats</h2>
@@ -286,13 +330,13 @@ footer a { color: var(--text-secondary); }
       <p class="count-note" id="recCount"></p>
       <div class="vote-list" id="recList"></div>
       <button class="morebtn" id="recMore" hidden>Show more</button>
-      <p class="dl" style="margin-top:10px">Download: <a href="data/salinas_votes_scored.csv" download>CSV with risk scores</a> · <a href="data/salinas_votes_scored.json" download>JSON</a> · <a href="data/salinas_votes.csv" download>raw CSV</a></p>
+      <p class="dl" style="margin-top:10px">Download: <a href="data/salinas_votes_scored.csv" download>CSV with alignment &amp; risk scores</a> · <a href="data/salinas_votes_scored.json" download>JSON</a> · <a href="data/salinas_votes.csv" download>raw CSV</a></p>
     </section>
 
     <footer>
       Source: <a href="https://clerk.house.gov/Votes" rel="noopener">Clerk of the U.S. House — roll-call vote XML (EVS)</a>.
       Refreshed daily via GitHub Actions. “Party unity” compares her Yea/Nay votes with the majority position of voting House Democrats on each roll call; quorum calls and votes where she did not vote Yea/Nay are excluded from unity math.
-      The democracy-risk matrix is a transparent heuristic: impact comes from an editable keyword rubric over each measure's subject (elections, checks &amp; balances, judiciary, civil liberties…), advancement from how far the vote moved the measure toward taking effect; score = impact × advancement. It flags salience for review — it is not a judgment of intent, and her vote (for or against) is shown beside every flagged measure. Rubric and per-vote overrides live in the repo.
+      The progressive-alignment matrix is a transparent, openly normative heuristic. The progressive position on each roll call comes from, in order: a per-vote override, a curated reading of the measure (translated per question: Yea on passage advances a bill, Yea on a motion to recommit, table, or refer obstructs it), Rep. Ocasio-Cortez's recorded vote, or the majority of a progressive bloc (Omar, Tlaib, Pressley, Lee, Ramirez, Casar, Jayapal). Stakes come from the curated reading or an editable keyword rubric whose domains follow AOC's and Zohran Mamdani's platforms. Consequence is the legislative stage of the question when her side prevailed (1 when it lost, +1 when crossover Democrats decided the outcome; opinion-only resolutions count as procedural). Score = stakes × consequence on her breaks only. Amendment votes carry no description in the Clerk feed, so their direction rests on the benchmark votes alone. The benchmark is a lens, not a neutral fact: AOC's own votes are sometimes contested on the left. Rubric, curated readings, benchmarks, and overrides live in the repo's <code>config/</code> folder.
       This is an independent, unofficial tracker.
     </footer>
   </main>
@@ -311,8 +355,9 @@ const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct"
 let ALL = [];       // all vote records, annotated
 let META = {};
 let HAS_RISK = false;
-const state = { year: "", vote: "", align: "", q: "", band: "", cell: null, brokeShown: 15, recShown: 25, hrShown: 10 };
+const state = { year: "", vote: "", align: "", q: "", band: "", domain: "", cell: null, brokeShown: 15, recShown: 25, hrShown: 10, mtShown: 6 };
 const BAND_ORDER = ["Low", "Moderate", "High", "Critical"];
+const ROUTINE = "Routine / unclassified";
 function bandOf(score) { return score <= 4 ? "Low" : score <= 9 ? "Moderate" : score <= 16 ? "High" : "Critical"; }
 function bandColor(b) {
   return b === "Low" ? css("--status-good") : b === "Moderate" ? css("--status-warning")
@@ -326,10 +371,14 @@ fetch("data/salinas_votes_scored.json")
   .then(payload => {
     META = payload;
     ALL = payload.votes.map(annotate);
-    HAS_RISK = ALL.length > 0 && "risk_band" in ALL[0];
+    HAS_RISK = ALL.length > 0 && "alignment" in ALL[0];
     if (!HAS_RISK) {
-      document.getElementById("bandFilter").hidden = true;
-      document.getElementById("chMatrix").closest(".grid2").hidden = true;
+      ["bandFilter", "domainFilter", "riskGrid", "hrCard", "mtCard", "benchLabel"].forEach(id => { document.getElementById(id).hidden = true; });
+      document.querySelector(".kpis.bench").hidden = true;
+    } else {
+      const b = payload.benchmark || {};
+      if (b.primary) document.getElementById("benchLabel").textContent =
+        "Progressive benchmark · " + b.primary.name + (b.bloc && b.bloc.length ? " + " + b.bloc.length + "-member bloc fallback" : "");
     }
     document.getElementById("updated").textContent =
       "Data through " + (ALL.length ? ALL[ALL.length - 1].date : "–") +
@@ -338,6 +387,7 @@ fetch("data/salinas_votes_scored.json")
     document.getElementById("filters").hidden = false;
     document.getElementById("app").hidden = false;
     buildYearChips();
+    if (HAS_RISK) buildDomainFilter();
     bindFilters();
     render();
     let rAF = null;
@@ -358,7 +408,26 @@ function annotate(v) {
   const passed = v.passed === "Pass";
   const winningSide = passed ? "Yea" : "Nay";
   const prevailed = herDir ? (herDir === winningSide) : null;
-  return Object.assign({}, v, { demDir, herDir, cast, unityEligible, withParty, month, prevailed });
+  const aocDir = (v.aoc_vote === "Yea" || v.aoc_vote === "Aye") ? "Yea"
+               : (v.aoc_vote === "Nay" || v.aoc_vote === "No") ? "Nay" : "";
+  const broke = v.alignment === "Misaligned";
+  return Object.assign({}, v, { demDir, herDir, cast, unityEligible, withParty, month, prevailed, aocDir, broke });
+}
+
+function buildDomainFilter() {
+  const sel = document.getElementById("domainFilter");
+  const counts = {};
+  ALL.forEach(v => { counts[v.risk_domain] = (counts[v.risk_domain] || 0) + 1; });
+  Object.keys(counts).sort((a, b) => (a === ROUTINE) - (b === ROUTINE) || a.localeCompare(b)).forEach(d => {
+    const o = document.createElement("option");
+    o.value = d; o.textContent = d + " (" + fmtInt(counts[d]) + ")";
+    sel.appendChild(o);
+  });
+}
+function setDomain(d) {
+  state.domain = d; state.cell = null;
+  document.getElementById("domainFilter").value = d;
+  resetPaging(); render();
 }
 
 /* ---------- filters ---------- */
@@ -385,6 +454,7 @@ function bindFilters() {
   document.getElementById("voteFilter").addEventListener("change", e => { state.vote = e.target.value; resetPaging(); render(); });
   document.getElementById("alignFilter").addEventListener("change", e => { state.align = e.target.value; resetPaging(); render(); });
   document.getElementById("bandFilter").addEventListener("change", e => { state.band = e.target.value; state.cell = null; resetPaging(); render(); });
+  document.getElementById("domainFilter").addEventListener("change", e => setDomain(e.target.value));
   let deb = null;
   document.getElementById("search").addEventListener("input", e => {
     clearTimeout(deb);
@@ -393,18 +463,24 @@ function bindFilters() {
   document.getElementById("brokeMore").addEventListener("click", () => { state.brokeShown += 25; renderBroke(filtered()); });
   document.getElementById("recMore").addEventListener("click", () => { state.recShown += 50; renderRecord(filtered()); });
   document.getElementById("hrMore").addEventListener("click", () => { state.hrShown += 25; renderHighRisk(filtered()); });
+  document.getElementById("mtMore").addEventListener("click", () => { state.mtShown += 12; renderMisleading(filtered()); });
 }
-function resetPaging() { state.brokeShown = 15; state.recShown = 25; state.hrShown = 10; }
+function resetPaging() { state.brokeShown = 15; state.recShown = 25; state.hrShown = 10; state.mtShown = 6; }
 
-function filtered() {
-  return filteredExceptCell().filter(v =>
-    !state.cell || (v.risk_impact === state.cell.i && v.risk_likelihood === state.cell.l));
-}
+function filtered() { return filteredWith({}); }
+function filteredExceptCell() { return filteredWith({ cell: true }); }
 
-function filteredExceptCell() {
+// skip: { cell, domain } — leave those filters out (used by the charts that set them)
+function filteredWith(skip) {
   return ALL.filter(v => {
     if (state.year && String(v.year) !== state.year) return false;
-    if (state.band && v.risk_band !== state.band) return false;
+    if (state.band) {
+      if (state.band === "broke") { if (!v.broke) return false; }
+      else if (state.band === "Aligned") { if (v.alignment !== "Aligned") return false; }
+      else if (v.risk_band !== state.band) return false;
+    }
+    if (!skip.domain && state.domain && v.risk_domain !== state.domain) return false;
+    if (!skip.cell && state.cell && !(v.broke && v.risk_impact === state.cell.i && v.risk_likelihood === state.cell.l)) return false;
     if (state.vote) {
       if (state.vote === "Yea" && v.herDir !== "Yea") return false;
       else if (state.vote === "Nay" && v.herDir !== "Nay") return false;
@@ -414,7 +490,7 @@ function filteredExceptCell() {
     if (state.align === "with" && v.withParty !== true) return false;
     if (state.align === "broke" && v.withParty !== false) return false;
     if (state.q) {
-      const hay = (v.bill + " " + v.subject + " " + v.question).toLowerCase();
+      const hay = (v.bill + " " + v.subject + " " + v.question + " " + (v.amendment_author || "") + " " + (v.measure_summary || "") + " " + (v.risk_domain || "")).toLowerCase();
       if (!hay.includes(state.q)) return false;
     }
     return true;
@@ -425,14 +501,29 @@ function filteredExceptCell() {
 function render() {
   const data = filtered();
   renderKPIs(data); renderCharts(data); renderBroke(data); renderRecord(data);
-  if (HAS_RISK) { chartMatrix(filteredExceptCell()); renderHighRisk(data); }
+  if (HAS_RISK) { renderBenchKPIs(data); renderHighRisk(data); renderMisleading(data); }
 }
 let lastData = null;
 function renderCharts(data) {
   if (Array.isArray(data)) lastData = data;
   if (!lastData) return;
   chartActivity(lastData); chartSplit(lastData); chartUnity(lastData); chartOutcome(lastData);
-  if (HAS_RISK && !Array.isArray(data)) chartMatrix(filteredExceptCell()); // resize path
+  if (HAS_RISK) { chartMatrix(filteredExceptCell()); chartDomain(filteredWith({ domain: true, cell: true })); }
+}
+
+function renderBenchKPIs(data) {
+  const both = data.filter(v => v.herDir && v.aocDir);
+  const agree = both.filter(v => v.herDir === v.aocDir).length;
+  const scored = data.filter(v => v.alignment === "Aligned" || v.broke);
+  const wAll = scored.reduce((s, v) => s + v.risk_impact, 0);
+  const wAl = scored.filter(v => !v.broke).reduce((s, v) => s + v.risk_impact, 0);
+  const breaks = data.filter(v => v.broke);
+  document.getElementById("kAoc").textContent = both.length ? fmtPct(agree / both.length) : "–";
+  document.getElementById("kAocNote").textContent = fmtInt(both.length) + " shared Yea/Nay votes";
+  document.getElementById("kAlign").textContent = wAll ? fmtPct(wAl / wAll) : "–";
+  document.getElementById("kBreaks").textContent = fmtInt(breaks.length);
+  document.getElementById("kBreaksNote").textContent = "of " + fmtInt(scored.length) + " benchmarked votes";
+  document.getElementById("kHC").textContent = fmtInt(breaks.filter(v => v.risk_score >= 10).length);
 }
 
 function renderKPIs(data) {
@@ -724,10 +815,11 @@ function chartOutcome(data) {
     rows.map(r => [r.name, fmtInt(r.won), fmtInt(r.lost), fmtPct((r.won + r.lost) ? r.won / (r.won + r.lost) : 0)]));
 }
 
-/* ---------- risk matrix (5x5 heatmap, semantic severity heat) ---------- */
+/* ---------- progressive-alignment risk matrix (5x5 heatmap of her breaks) ---------- */
 function chartMatrix(data) {
   const host = document.getElementById("chMatrix");
   clear2(host);
+  const breaks = data.filter(v => v.broke);
   // legend: band severity scale (status colors always paired with their label)
   const lg = document.createElement("div"); lg.className = "legend";
   BAND_ORDER.forEach(b => {
@@ -736,10 +828,14 @@ function chartMatrix(data) {
     const t = document.createElement("span"); t.textContent = b;
     k.appendChild(sw); k.appendChild(t); lg.appendChild(k);
   });
+  const al = document.createElement("span"); al.className = "key";
+  al.textContent = fmtInt(data.filter(v => v.alignment === "Aligned").length) + " aligned votes not plotted";
+  al.style.color = "var(--text-muted)";
+  lg.appendChild(al);
   host.appendChild(lg);
 
   const counts = {};
-  data.forEach(v => {
+  breaks.forEach(v => {
     const key = v.risk_impact + "-" + v.risk_likelihood;
     counts[key] = (counts[key] || 0) + 1;
   });
@@ -747,7 +843,7 @@ function chartMatrix(data) {
   const m = { l: 46, t: 6, b: 40 };
   const cs = Math.min((W - m.l - 6) / 5, 58);
   const H = m.t + cs * 5 + m.b;
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Risk matrix: impact by advancement, cell counts" }, host);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Risk matrix of breaks from the progressive benchmark: stakes by consequence, cell counts" }, host);
   for (let i = 5; i >= 1; i--) {
     const y = m.t + (5 - i) * cs;
     el("text", { x: m.l - 8, y: y + cs / 2 + 3.5, "text-anchor": "end", "font-size": 11, fill: css("--text-muted") }, svg).textContent = i;
@@ -761,41 +857,126 @@ function chartMatrix(data) {
         fill: bandColor(b), "fill-opacity": n > 0 ? 0.34 : 0.10,
         stroke: sel ? css("--text-primary") : "none", "stroke-width": sel ? 2 : 0,
         tabindex: 0, role: "button", cursor: "pointer",
-        "aria-label": `Impact ${i}, advancement ${l}: ${n} votes, ${b} band` + (sel ? " (selected)" : ""),
+        "aria-label": `Stakes ${i}, consequence ${l}: ${n} breaks, ${b} band` + (sel ? " (selected)" : ""),
       }, svg);
       cell.style.cursor = "pointer";
       if (n > 0) {
         el("text", { x: x + cs / 2, y: y + cs / 2 + 4, "text-anchor": "middle", "font-size": 12, "font-weight": 600, fill: css("--text-primary"), "pointer-events": "none" }, svg).textContent = fmtInt(n);
       }
-      const toggle = () => { state.cell = sel ? null : { i, l }; state.brokeShown = 15; state.recShown = 25; state.hrShown = 10; render(); };
+      const toggle = () => { state.cell = sel ? null : { i, l }; resetPaging(); render(); };
       cell.addEventListener("click", toggle);
       cell.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
       cell.addEventListener("pointermove", e => showTip(e.clientX, e.clientY,
-        "Impact " + i + " × Advancement " + l,
-        [{ color: bandColor(b), value: fmtInt(n), label: "votes · " + b + " band" }]));
+        "Stakes " + i + " × Consequence " + l,
+        [{ color: bandColor(b), value: fmtInt(n), label: "breaks · " + b + " band" }]));
       cell.addEventListener("pointerleave", hideTip);
     }
   }
   for (let l = 1; l <= 5; l++) {
     el("text", { x: m.l + (l - 1) * cs + cs / 2, y: m.t + cs * 5 + 15, "text-anchor": "middle", "font-size": 11, fill: css("--text-muted") }, svg).textContent = l;
   }
-  el("text", { x: m.l + cs * 2.5, y: H - 6, "text-anchor": "middle", "font-size": 10.5, fill: css("--text-secondary") }, svg).textContent = "Advancement toward taking effect →";
-  el("text", { x: 12, y: m.t + cs * 2.5, "font-size": 10.5, fill: css("--text-secondary"), transform: `rotate(-90 12 ${m.t + cs * 2.5})`, "text-anchor": "middle" }, svg).textContent = "Institutional impact →";
+  el("text", { x: m.l + cs * 2.5, y: H - 6, "text-anchor": "middle", "font-size": 10.5, fill: css("--text-secondary") }, svg).textContent = "Consequence of her vote →";
+  el("text", { x: 12, y: m.t + cs * 2.5, "font-size": 10.5, fill: css("--text-secondary"), transform: `rotate(-90 12 ${m.t + cs * 2.5})`, "text-anchor": "middle" }, svg).textContent = "Stakes →";
 
-  fillTable(host.closest(".card"), ["Impact ↓ / Advancement →", "1", "2", "3", "4", "5"],
+  fillTable(host.closest(".card"), ["Stakes ↓ / Consequence →", "1", "2", "3", "4", "5"],
     [5, 4, 3, 2, 1].map(i => [String(i)].concat([1, 2, 3, 4, 5].map(l => fmtInt(counts[i + "-" + l] || 0)))));
 }
 
-/* ---------- democracy-salient votes (High + Critical) ---------- */
+/* ---------- alignment by policy domain (horizontal bars, one series) ---------- */
+function chartDomain(data) {
+  const host = document.getElementById("chDomain");
+  clear2(host);
+  const by = {};
+  data.forEach(v => {
+    if (v.alignment !== "Aligned" && !v.broke) return;
+    const d = by[v.risk_domain] || (by[v.risk_domain] = { name: v.risk_domain, al: 0, br: 0 });
+    if (v.broke) d.br++; else d.al++;
+  });
+  const rows = Object.values(by).filter(r => r.al + r.br >= 3)
+    .map(r => Object.assign(r, { n: r.al + r.br, rate: r.al / (r.al + r.br) }))
+    .sort((a, b) => (a.name === ROUTINE) - (b.name === ROUTINE) || a.rate - b.rate || b.n - a.n);
+  if (!rows.length) { emptyNote(host); fillTable(host.closest(".card"), ["Domain", "Aligned", "Breaks", "Rate"], []); return; }
+  const W = Math.max(host.clientWidth || 320, 280), rowH = 26;
+  const narrow = W < 460;
+  const m = { l: narrow ? 150 : 210, r: 78, t: 4 };
+  const H = m.t + rowH * rows.length + 6;
+  const iw = W - m.l - m.r;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Bar chart of alignment with the progressive position by policy domain" }, host);
+  const color = css("--series-dem");
+  el("line", { x1: m.l, x2: m.l, y1: 2, y2: H - 4, stroke: css("--baseline"), "stroke-width": 1 }, svg);
+  rows.forEach((r, i) => {
+    const y = m.t + rowH * i, bh = 16;
+    const g = el("g", { class: "domain-row", tabindex: 0, role: "button", "aria-label": r.name + ": " + fmtPct(r.rate) + " aligned, " + r.br + " breaks" }, svg);
+    const sel = state.domain === r.name;
+    let label = r.name;
+    const maxChars = Math.floor((m.l - 10) / 6.3);
+    if (label.length > maxChars) label = label.slice(0, maxChars - 1) + "…";
+    el("text", { x: m.l - 8, y: y + bh / 2 + 4, "text-anchor": "end", "font-size": 11.5, "font-weight": sel ? 700 : 400, fill: css(sel ? "--text-primary" : "--text-secondary") }, g).textContent = label;
+    const w = Math.max(iw * r.rate, 2), rr = Math.min(4, w);
+    el("path", { d: `M${m.l},${y} H${m.l + w - rr} Q${m.l + w},${y} ${m.l + w},${y + rr} V${y + bh - rr} Q${m.l + w},${y + bh} ${m.l + w - rr},${y + bh} H${m.l} Z`, fill: color, "fill-opacity": r.name === ROUTINE ? 0.45 : 1 }, g);
+    el("text", { x: m.l + w + 6, y: y + bh / 2 + 4, "font-size": 11.5, "font-weight": 600, fill: css("--text-primary") }, g).textContent =
+      fmtPct(r.rate) + (r.br ? "  ·  " + r.br + " ✕" : "");
+    el("rect", { x: 0, y: y - 4, width: W, height: rowH, fill: "transparent" }, g);
+    const pick = () => setDomain(sel ? "" : r.name);
+    g.addEventListener("click", pick);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    g.addEventListener("pointermove", e => showTip(e.clientX, e.clientY, r.name, [
+      { color, value: fmtInt(r.al), label: "aligned" },
+      { value: fmtInt(r.br), label: "breaks from benchmark" },
+    ]));
+    g.addEventListener("pointerleave", hideTip);
+  });
+  fillTable(host.closest(".card"), ["Domain", "Aligned", "Breaks", "Aligned share"],
+    rows.map(r => [r.name, fmtInt(r.al), fmtInt(r.br), fmtPct(r.rate)]));
+}
+
+/* ---------- highest-risk breaks ---------- */
 function renderHighRisk(data) {
-  const hr = data.filter(v => v.risk_score >= 10).slice().reverse();
+  const hr = data.filter(v => v.broke).slice()
+    .sort((a, b) => b.risk_score - a.risk_score || (b.date > a.date ? 1 : b.date < a.date ? -1 : b.roll - a.roll));
+  const hc = hr.filter(v => v.risk_score >= 10).length;
   document.getElementById("hrDesc").textContent =
-    fmtInt(hr.length) + " High/Critical-band roll calls under the current filters (most recent first)";
+    fmtInt(hr.length) + " votes against the progressive position under the current filters (" + fmtInt(hc) +
+    " High/Critical), ranked by stakes × consequence";
   const list = document.getElementById("hrList");
   clear2(list);
   hr.slice(0, state.hrShown).forEach(v => list.appendChild(voteItem(v)));
   if (!hr.length) { const d = document.createElement("div"); d.className = "count-note"; d.textContent = "None under the current filters."; list.appendChild(d); }
   document.getElementById("hrMore").hidden = hr.length <= state.hrShown;
+}
+
+/* ---------- titles that hide their substance ---------- */
+function isMeasureVote(v) {
+  const q = (v.question || "").toLowerCase();
+  return !(/amendment/.test(q) && !/senate amendment/.test(q)) && !/recommit|commit|table|refer|previous question/.test(q)
+    && !/^providing for (further )?consideration|^relating to consideration/i.test(v.subject || "");
+}
+function dedupeMeasures(list) {
+  const by = new Map();
+  list.forEach(v => {
+    const k = v.congress + ":" + v.bill;
+    const cur = by.get(k);
+    if (!cur || (isMeasureVote(v) && (!isMeasureVote(cur) || v.date >= cur.date))) by.set(k, v);
+  });
+  return [...by.values()].sort((a, b) => (b.date > a.date ? 1 : -1));
+}
+function renderMisleading(data) {
+  const curated = dedupeMeasures(data.filter(v => isMeasureVote(v) &&
+    (v.misleading_title || (v.title_flag || "").startsWith("Title reads as"))));
+  const list = document.getElementById("mtList");
+  clear2(list);
+  curated.slice(0, state.mtShown).forEach(v => list.appendChild(voteItem(v)));
+  document.getElementById("mtMore").hidden = curated.length <= state.mtShown;
+  document.getElementById("mtDesc").textContent = fmtInt(curated.length) +
+    " measures whose short title implies a different subject or effect than the bill text, from the curated reading in config/bill_stances.json. Her vote on final passage is shown.";
+  if (!curated.length) { const d = document.createElement("div"); d.className = "count-note"; d.textContent = "None under the current filters."; list.appendChild(d); }
+  const auto = dedupeMeasures(data.filter(v => (v.title_flag || "").startsWith("Pro-sounding")));
+  document.getElementById("autoFlagSum").textContent =
+    "Auto-detected: " + fmtInt(auto.length) + " pro-sounding titles the benchmark opposed (check the text)";
+  const al = document.getElementById("autoFlagList");
+  clear2(al);
+  auto.forEach(v => al.appendChild(voteItem(v)));
+  document.getElementById("autoFlagWrap").hidden = !auto.length;
 }
 
 /* ---------- vote item renderer ---------- */
@@ -813,12 +994,24 @@ function voteItem(v) {
   if (v.subject) {
     const s = document.createElement("div"); s.className = "sub"; s.textContent = v.subject; item.appendChild(s);
   }
+  if (v.amendment_author) {
+    const a = document.createElement("div"); a.className = "amend"; a.textContent = "Amendment: " + v.amendment_author; item.appendChild(a);
+  }
+  if (v.measure_summary) {
+    const w = document.createElement("div"); w.className = "what"; w.textContent = "What it does: " + v.measure_summary; item.appendChild(w);
+  }
   const badges = document.createElement("div"); badges.className = "badges";
   const pill = document.createElement("span");
   const vt = v.salinas_vote || "—";
   pill.className = "pill " + (v.herDir === "Yea" ? "yea" : v.herDir === "Nay" ? "nay" : vt === "Present" ? "present" : "nv");
   pill.textContent = "Salinas: " + vt;
   badges.appendChild(pill);
+  if (HAS_RISK && v.aoc_vote && v.aoc_vote !== v.salinas_vote) {
+    const ap = document.createElement("span");
+    ap.className = "pill " + (v.aocDir === "Yea" ? "yea" : v.aocDir === "Nay" ? "nay" : "nv");
+    ap.textContent = "AOC: " + v.aoc_vote;
+    badges.appendChild(ap);
+  }
   const res = document.createElement("span");
   res.className = v.passed === "Pass" ? "result-pass" : "result-fail";
   res.textContent = v.result;
@@ -829,13 +1022,34 @@ function voteItem(v) {
     const bk = document.createElement("span"); bk.className = "broke"; bk.textContent = "✕ broke with Dems";
     badges.appendChild(bk);
   }
-  if (HAS_RISK && v.risk_band && v.risk_band !== "Low") {
+  if (HAS_RISK && (v.alignment === "Aligned" || v.broke)) {
+    const srcLabel = { curated: "curated reading", AOC: "AOC's vote", bloc: "progressive bloc", override: "manual override" }[v.position_source] || v.position_source;
+    const ac = document.createElement("span");
+    ac.className = v.broke ? "misaligned" : "aligned";
+    ac.title = "Progressive position: " + v.progressive_position + " (from " + srcLabel + ")" + (v.left_split ? "; the progressive bloc split on this vote" : "");
+    ac.textContent = v.broke ? "✕ broke from progressive position" : "✓ progressive position";
+    badges.appendChild(ac);
+  }
+  if (HAS_RISK && v.broke) {
     const rk = document.createElement("span"); rk.className = "riskchip";
     const dot = document.createElement("i"); dot.style.cssText = "display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:baseline;background:" + bandColor(v.risk_band);
     rk.appendChild(dot);
-    rk.appendChild(document.createTextNode(v.risk_band + " risk" + (v.risk_domain && v.risk_domain !== "Routine policy" ? " · " + v.risk_domain : "")));
+    rk.appendChild(document.createTextNode(v.risk_band + " risk · " + v.risk_domain + " · " + v.risk_impact + "×" + v.risk_likelihood));
     rk.style.cssText += ";font-size:.74rem;color:var(--text-secondary)";
     badges.appendChild(rk);
+  } else if (HAS_RISK && v.risk_domain && v.risk_domain !== ROUTINE) {
+    const dm = document.createElement("span"); dm.style.cssText = "font-size:.74rem;color:var(--text-muted)";
+    dm.textContent = v.risk_domain;
+    badges.appendChild(dm);
+  }
+  if (HAS_RISK && v.title_flag) {
+    const tf = document.createElement("span"); tf.className = "tflag"; tf.textContent = "⚠ " + v.title_flag;
+    badges.appendChild(tf);
+  }
+  if (v.bill_url) {
+    const src = document.createElement("span"); src.className = "src";
+    const a = document.createElement("a"); a.href = v.bill_url; a.rel = "noopener"; a.target = "_blank"; a.textContent = "congress.gov ↗";
+    src.appendChild(a); badges.appendChild(src);
   }
   item.appendChild(badges);
   return item;

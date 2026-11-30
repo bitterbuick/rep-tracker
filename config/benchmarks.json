@@ -1,0 +1,13 @@
+{
+  "description": "Progressive vote benchmarks. The fetcher records each listed member's vote on every roll call (bioguide IDs, verified against the Clerk XML). 'primary' is the reference member; 'bloc' members supply a fallback position when the primary did not cast a Yea/Nay, and a consensus check. Zohran Mamdani (NYC mayor since 2026; formerly NY State Assembly) casts no House votes, so his platform informs the policy domains and stances in risk_rubric.json and bill_stances.json rather than this file. Adding or removing a member here triggers an automatic backfill on the next fetch.",
+  "primary": { "id": "O000172", "name": "Alexandria Ocasio-Cortez", "short": "AOC" },
+  "bloc": [
+    { "id": "O000173", "name": "Ilhan Omar" },
+    { "id": "T000481", "name": "Rashida Tlaib" },
+    { "id": "P000617", "name": "Ayanna Pressley" },
+    { "id": "L000602", "name": "Summer Lee" },
+    { "id": "R000617", "name": "Delia Ramirez" },
+    { "id": "C001131", "name": "Greg Casar" },
+    { "id": "J000298", "name": "Pramila Jayapal" }
+  ]
+}
