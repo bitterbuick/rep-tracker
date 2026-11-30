@@ -1,5 +1,5 @@
 {
-  "description": "Keyword rubric (v2) mapping each roll call to a policy domain and its stakes (impact 1-5) under a progressive lens benchmarked on the liberal benchmark member's House votes and platform (Green New Deal, Medicare for All, opposition to warrantless surveillance, immigrant protections) and NYC Mayor Zohran Mamdani's platform (rent freeze, fare-free buses, $30 minimum wage, universal child care, taxing millionaires and corporations, opposition to ICE cooperation, criticism of the Gaza war). Matched case-insensitively against bill number + question + vote description AFTER strip_phrases are removed. Keywords match whole words; a trailing '*' matches any word starting with the stem (e.g. 'deport*' matches 'deportation'). The HIGHEST-impact matching domain wins (ties: first listed). Unmatched votes default to impact 1. Direction (which way a progressive votes) does NOT come from this file: it comes from config/bill_stances.json, then the benchmark members' recorded votes (config/benchmarks.json). Curated stances override this rubric's domain and impact.",
+  "description": "Keyword rubric (v2) mapping each roll call to a policy domain and its stakes (impact 1-5) under a progressive lens benchmarked on the liberal bloc's House votes and platform (Green New Deal, Medicare for All, opposition to warrantless surveillance, immigrant protections, rent freezes, a $30 minimum wage, universal child care, taxing millionaires and corporations, refusing ICE cooperation, criticism of the Gaza war). Matched case-insensitively against bill number + question + vote description AFTER strip_phrases are removed. Keywords match whole words; a trailing '*' matches any word starting with the stem (e.g. 'deport*' matches 'deportation'). The HIGHEST-impact matching domain wins (ties: first listed). Unmatched votes default to impact 1. Direction (which way a progressive votes) does NOT come from this file: it comes from config/bill_stances.json, then the liberal bloc's recorded votes (config/benchmarks.json). Curated stances override this rubric's domain and impact.",
   "default_impact": 1,
   "default_domain": "Routine / unclassified",
   "strip_phrases": [
@@ -135,7 +135,7 @@
     {
       "name": "Immigrant rights & detention",
       "impact": 4,
-      "basis": "Due process for immigrants, opposition to mandatory detention, mass deportation and expanded 'crimmigration' grounds; sanctuary protections (liberal benchmark; Mamdani's opposition to ICE cooperation).",
+      "basis": "Due process for immigrants, opposition to mandatory detention, mass deportation and expanded 'crimmigration' grounds; sanctuary protections (liberal bloc platform).",
       "keywords": [
         "deport*",
         "detain*",
@@ -206,7 +206,7 @@
     {
       "name": "Labor & workers' rights",
       "impact": 4,
-      "basis": "Collective bargaining, union rights for federal workers, wage floors (Mamdani's $30 minimum wage), worker safety.",
+      "basis": "Collective bargaining, union rights for federal workers, wage floors (a $30 minimum wage), worker safety.",
       "keywords": [
         "labor",
         "union*",
@@ -251,7 +251,7 @@
     {
       "name": "Housing & affordability",
       "impact": 4,
-      "basis": "Tenant protections and affordable housing (Mamdani's rent freeze); public goods that lower living costs.",
+      "basis": "Tenant protections and affordable housing (rent freezes); public goods that lower living costs.",
       "keywords": [
         "housing",
         "rent*",
@@ -327,7 +327,7 @@
     {
       "name": "Israel–Palestine & Gaza",
       "impact": 4,
-      "basis": "Conditioning military aid on human rights law, ceasefire and humanitarian access in Gaza, protection of pro-Palestinian speech (liberal benchmark votes; Mamdani's platform).",
+      "basis": "Conditioning military aid on human rights law, ceasefire and humanitarian access in Gaza, protection of pro-Palestinian speech (liberal bloc votes and platform).",
       "keywords": [
         "israel*",
         "palestin*",
@@ -386,7 +386,7 @@
     {
       "name": "Policing & criminal legal system",
       "impact": 3,
-      "basis": "Decarceration, opposition to new mandatory minimums and juvenile transfer to adult court; community safety alternatives (Mamdani's Department of Community Safety).",
+      "basis": "Decarceration, opposition to new mandatory minimums and juvenile transfer to adult court; community safety alternatives (e.g. a civilian department of community safety).",
       "keywords": [
         "police",
         "policing",
@@ -524,7 +524,7 @@
     {
       "name": "Red-scare & culture-war messaging",
       "impact": 2,
-      "basis": "Messaging resolutions targeting socialism (Mamdani is a democratic socialist), protest movements or renaming; low policy effect, strong stance signal.",
+      "basis": "Messaging resolutions targeting socialism (several members of the liberal bloc are democratic socialists), protest movements or renaming; low policy effect, strong stance signal.",
       "keywords": [
         "socialism",
         "socialist*",

@@ -15,7 +15,7 @@ mobile-first interactive dashboard on GitHub Pages.
 |---|---|
 | `scripts/fetch_votes.py` | Incremental fetcher/parser (stdlib only, no deps) |
 | `scripts/score_risk.py` | Progressive-alignment scorer (5×5 risk matrix, see below) |
-| `config/benchmarks.json` | Benchmark members whose votes are recorded on every roll call (the liberal benchmark + progressive bloc) |
+| `config/benchmarks.json` | Benchmark members whose votes are recorded on every roll call (the liberal bloc, by ID) |
 | `config/bill_stances.json` | Curated reading of measures whose titles hide their substance (domain, stakes, position, plain-language summary, sources) |
 | `config/risk_rubric.json` | Editable keyword rubric → policy domain and stakes |
 | `config/explainers.json` | Plain-language explanations (what a measure or amendment does, why it came up, how the vote split), each with sources |
@@ -38,15 +38,15 @@ Notes on the raw values:
 - The House records votes as **Yea/Nay** on yea-and-nay votes and **Aye/No** on
   recorded votes; `salinas_vote` keeps the Clerk's original wording (the dashboard
   normalizes them).
-- Speaker elections record the candidate's surname (e.g. `Jeffries`) as the vote.
+- Speaker elections record the candidate's surname as the vote.
 - `party_breakdown` is a compact `D yea-nay; R yea-nay; I yea-nay` summary; the
   per-party integer columns carry the full detail.
-- `benchmark_vote` is the liberal benchmark's recorded vote; `bloc_yea`/`bloc_nay` count the
-  other benchmark members' votes. The JSON carries every benchmark member's vote under
+- `benchmark_vote` is the liberal bloc's benchmark vote; `bloc_yea`/`bloc_nay` count the
+  other bloc members' votes. The JSON carries every benchmark member's vote under
   `benchmark_votes`. Editing `config/benchmarks.json` triggers an automatic backfill
   on the next fetch.
-- Amendment votes have no `subject` in the Clerk feed; `amendment_author` (e.g.
-  `Boebert of Colorado Part A Amendment No. 1`) is the only clue to what was voted on.
+- Amendment votes have no `subject` in the Clerk feed; `amendment_author` (the sponsor and
+  amendment number, e.g. `<Member> of <State> Part A Amendment No. 1`) is the only clue to what was voted on.
 
 ## The dashboard
 
@@ -89,15 +89,14 @@ manually from the Actions tab.
 
 ## Progressive-alignment risk matrix
 
-The matrix asks one question: **when Salinas breaks from the progressive position,
-how much does it matter?** It is openly normative. The benchmark is the
-**liberal benchmark's recorded vote** on the same roll call (a reference House member
-set in `config/benchmarks.json`; the dashboard and published data do not name the
-member), with a seven-member progressive bloc as fallback when the benchmark did not
-vote. **Zohran Mamdani** casts no House votes, so his platform (rent
-freeze, fare-free buses, $30 minimum wage, universal child care, taxing millionaires
-and corporations, refusing ICE cooperation, criticism of the Gaza war) shapes the policy
-domains and their stakes instead.
+The matrix asks one question: **when Salinas breaks from the liberal bloc, how much
+does it matter?** It is openly normative. The benchmark is **the liberal bloc**: a set
+of House members identified only by bioguide ID in `config/benchmarks.json`. One
+member's recorded vote is the benchmark vote, and the majority of the rest is the
+fallback when that member did not vote. The bloc's platform shapes the policy domains
+and their stakes: rent freezes, fare-free transit, a $30 minimum wage, universal child
+care, taxing millionaires and corporations, refusing ICE cooperation, and criticism
+of the Gaza war. Only Salinas is named anywhere in the dashboard's own text.
 
 ### Reading each roll call
 
@@ -115,8 +114,8 @@ domains and their stakes instead.
    - a per-vote override;
    - the curated stance (a bundled rule inherits it only when every bill it brings
      up is curated the same way);
-   - the liberal benchmark's vote;
-   - a two-thirds bloc majority.
+   - the liberal bloc's benchmark vote;
+   - a two-thirds majority of the rest of the bloc.
 4. **Alignment:** Aligned, Misaligned, Abstained (Present / Not Voting), or No stance
    (Speaker elections, quorum calls, adjournment).
 
@@ -146,7 +145,7 @@ flag suspicious bulk gun purchases. The scorer surfaces these cases in two ways:
 - `misleading_title` / `title_flag` come from the curated reading. A flag such as
   "Title reads as Civil liberties…; substance is Gun violence prevention" is shown
   wherever the keyword reading of the title disagrees with the curated substance.
-- An automatic hint, "Pro-sounding title the liberal benchmark opposed", fires on
+- An automatic hint, "Pro-sounding title the liberal bloc opposed", fires on
   passage votes whose short title uses branding words (*freedom, protect, save,
   reliable, affordable…*) and which the benchmark voted against. It is a prompt to read
   the text, not a finding.
@@ -171,7 +170,7 @@ amendment descriptions.
 
 ### Caveats
 
-1. The liberal benchmark is a reference, not an oracle. Its votes are sometimes
+1. The liberal bloc is a reference, not an oracle. Its votes are sometimes
    criticized from the left, and occasionally cast for procedural or coalition reasons. The `left_split` field
    marks votes where the bloc itself divided.
 2. Amendment votes (about a third of the record) carry no description in the Clerk
