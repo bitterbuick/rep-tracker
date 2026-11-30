@@ -1,0 +1,765 @@
+{
+  "description": "Hand-curated reading of measures whose titles hide or misstate their substance, or whose stakes the keyword rubric misjudges. Keys are '<congress>:<bill>' exactly as the Clerk feed normalizes them (e.g. '119:H.R. 1181'). Fields: title (for review), domain and impact (override the rubric for every roll call on this measure, and for rules that tee it up), position ('support' or 'oppose' the measure from the progressive benchmark's standpoint; optional, and when omitted the benchmark members' recorded votes decide direction), misleading_title (true when the short title implies a different subject or effect), summary (what the measure actually does, in plain terms), sources. The position applies to the measure itself; the scorer translates it per question (Yea on passage vs Yea on a motion to recommit, table, or refer). Amendment votes are never inferred from this file because the feed does not say what an amendment does.",
+  "measures": {
+    "119:H.R. 1181": {
+      "title": "Protecting Privacy in Purchases Act",
+      "domain": "Gun violence prevention",
+      "impact": 4,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Not a consumer-privacy law. Bars payment card networks from requiring a firearm-specific merchant category code (MCC 5723), the code that would let banks flag suspicious bulk gun and ammunition purchases; protects only firearm retailers.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1181/text",
+        "https://www.majorityleader.gov/news/documentsingle.aspx?DocumentID=5989"
+      ]
+    },
+    "119:H.R. 1041": {
+      "title": "Veterans 2nd Amendment Protection Act",
+      "domain": "Gun violence prevention",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Bars the VA from reporting veterans assigned a financial fiduciary (found unable to manage their own benefits) to the NICS background-check system without a court finding of danger.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1041",
+        "https://www.congress.gov/bill/119th-congress/senate-bill/478"
+      ]
+    },
+    "118:H.R. 354": {
+      "title": "LEOSA Reform Act",
+      "domain": "Gun violence prevention",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Expands where active and retired police may carry concealed firearms and magazines, including school zones, national parks, and private property open to the public.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/354"
+      ]
+    },
+    "119:H.R. 2243": {
+      "title": "LEOSA Reform Act",
+      "domain": "Gun violence prevention",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Expands where active and retired police may carry concealed firearms and magazines, including school zones, national parks, and private property open to the public; opposed by the NEA.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2243",
+        "https://www.nea.org/advocating-for-change/action-center/letters-testimony/nea-urges-house-vote-no-expanding-law-enforcement-officers-authority-carry-concealed-firearms-across"
+      ]
+    },
+    "118:H.R. 3091": {
+      "title": "Federal Law Enforcement Officer Service Weapon Purchase Act",
+      "domain": "Gun violence prevention",
+      "impact": 3,
+      "summary": "Lets federal law-enforcement officers buy their retired or surplus service weapons from their agencies.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/3091"
+      ]
+    },
+    "119:H.R. 2255": {
+      "title": "Federal Law Enforcement Officer Service Weapon Purchase Act",
+      "domain": "Gun violence prevention",
+      "impact": 3,
+      "summary": "Lets federal law-enforcement officers buy their retired or surplus service weapons from their agencies.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2255"
+      ]
+    },
+    "118:H.R. 615": {
+      "title": "Protecting Access for Hunters and Anglers Act",
+      "domain": "Climate & environment",
+      "impact": 3,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Not about access. Bars Interior and Agriculture from restricting toxic lead ammunition and fishing tackle on federal lands and waters.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/615"
+      ]
+    },
+    "119:H.R. 556": {
+      "title": "Protecting Access for Hunters and Anglers Act",
+      "domain": "Climate & environment",
+      "impact": 3,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Not about access. Bars Interior and Agriculture from restricting toxic lead ammunition and fishing tackle on federal lands and waters.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/556",
+        "https://www.presidency.ucsb.edu/documents/statement-administration-policy-hr-556-protecting-access-for-hunters-and-anglers-act"
+      ]
+    },
+    "118:H.R. 764": {
+      "title": "Trust the Science Act",
+      "domain": "Climate & environment",
+      "impact": 3,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Removes gray wolves in the lower 48 states from Endangered Species Act protection and bars judicial review of the delisting.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/764"
+      ]
+    },
+    "119:H.R. 845": {
+      "title": "Pet and Livestock Protection Act",
+      "domain": "Climate & environment",
+      "impact": 3,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Removes gray wolves in the lower 48 states from Endangered Species Act protection and bars judicial review of the delisting.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/845"
+      ]
+    },
+    "118:H.R. 5403": {
+      "title": "CBDC Anti-Surveillance State Act",
+      "domain": "Corporate power & deregulation",
+      "impact": 3,
+      "misleading_title": true,
+      "summary": "Not a privacy or surveillance law. Bars the Federal Reserve from issuing or testing a central bank digital currency, a monetary-policy measure backed by the private crypto and stablecoin industry.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/5403/text"
+      ]
+    },
+    "119:H.R. 1919": {
+      "title": "Anti-CBDC Surveillance State Act",
+      "domain": "Corporate power & deregulation",
+      "impact": 3,
+      "misleading_title": true,
+      "summary": "Not a privacy or surveillance law. Bars the Federal Reserve from issuing or testing a central bank digital currency, a monetary-policy measure backed by the private crypto and stablecoin industry.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1919"
+      ]
+    },
+    "118:H.R. 288": {
+      "title": "Separation of Powers Restoration Act",
+      "domain": "Corporate power & deregulation",
+      "impact": 4,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Not a checks-and-balances reform. Abolishes judicial deference to agency expertise (Chevron deference), making health, safety, labor and environmental rules easier for industry to overturn in court; opposed by the AFL-CIO and Earthjustice.",
+      "sources": [
+        "https://www.congress.gov/committee-report/118th-congress/house-report/83",
+        "https://aflcio.org/about/advocacy/legislative-alerts/letter-opposing-legislation-would-threaten-health-and-safety",
+        "https://earthjustice.org/document/earthjustice-sopra-opposition-letter"
+      ]
+    },
+    "118:H.R. 277": {
+      "title": "REINS Act",
+      "domain": "Corporate power & deregulation",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Requires both chambers to approve every major agency rule within 70 legislative days or it dies, a one-chamber veto over public-health, labor and environmental regulation.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/277"
+      ]
+    },
+    "118:H.R. 140": {
+      "title": "Protecting Speech from Government Interference Act",
+      "domain": "Civil liberties, privacy & surveillance",
+      "impact": 3,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Despite the free-speech framing, it adds Hatch Act-style penalties for federal employees who ask platforms to address mis- or disinformation, chilling public-health and election-security communication.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/140/text",
+        "https://www.congress.gov/committee-report/118th-congress/house-report/5/1"
+      ]
+    },
+    "118:H.R. 7888": {
+      "title": "Reforming Intelligence and Securing America Act",
+      "domain": "Civil liberties, privacy & surveillance",
+      "impact": 5,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "The title omits FISA. Reauthorizes Section 702 warrantless surveillance for two years without a warrant requirement for searching Americans' communications, and widens who can be compelled to assist.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/7888"
+      ]
+    },
+    "118:H.R. 4639": {
+      "title": "Fourth Amendment Is Not For Sale Act",
+      "domain": "Civil liberties, privacy & surveillance",
+      "impact": 4,
+      "position": "support",
+      "summary": "Bars law-enforcement and intelligence agencies from buying Americans' data from data brokers to evade warrant requirements. A real privacy bill, missed by the old keyword rubric.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/4639"
+      ]
+    },
+    "119:S. 4465": {
+      "title": "FISA Section 702 extension",
+      "domain": "Civil liberties, privacy & surveillance",
+      "impact": 5,
+      "position": "oppose",
+      "summary": "Extends FISA title VII (Section 702) warrantless surveillance authorities.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/senate-bill/4465"
+      ]
+    },
+    "119:H.R. 9238": {
+      "title": "FISA Section 702 extension",
+      "domain": "Civil liberties, privacy & surveillance",
+      "impact": 5,
+      "position": "oppose",
+      "summary": "Extends FISA title VII (Section 702) warrantless surveillance authorities.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9238"
+      ]
+    },
+    "118:H.R. 7521": {
+      "title": "Protecting Americans from Foreign Adversary Controlled Applications Act",
+      "domain": "Civil liberties, privacy & surveillance",
+      "impact": 4,
+      "summary": "Forces ByteDance to divest TikTok or face a U.S. app-store and hosting ban. Civil-liberties groups opposed it as a speech restriction; direction left to the benchmark votes.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/7521"
+      ]
+    },
+    "118:H.R. 8038": {
+      "title": "21st Century Peace through Strength Act",
+      "domain": "Civil liberties, privacy & surveillance",
+      "impact": 4,
+      "summary": "Foreign-aid sidecar package that carried the TikTok divest-or-ban mandate into law alongside new sanctions on Iran, Russia and China.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/8038"
+      ]
+    },
+    "118:H.R. 6090": {
+      "title": "Antisemitism Awareness Act",
+      "domain": "Civil liberties, privacy & surveillance",
+      "impact": 4,
+      "summary": "Directs the Education Department to apply the IHRA working definition of antisemitism, whose examples include some criticism of Israel, in Title VI campus enforcement. The ACLU opposed it on free-speech grounds; direction left to the benchmark votes.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6090"
+      ]
+    },
+    "118:H.R. 8281": {
+      "title": "Safeguard American Voter Eligibility Act",
+      "domain": "Democracy & voting rights",
+      "impact": 5,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Requires documentary proof of citizenship, in person, to register for federal elections; research cited by the Brennan Center finds about 21 million citizens lack ready access to such documents.",
+      "sources": [
+        "https://www.congress.gov/committee-report/118th-congress/house-report/552/1",
+        "https://www.vote.org/save-act/"
+      ]
+    },
+    "119:H.R. 22": {
+      "title": "SAVE Act",
+      "domain": "Democracy & voting rights",
+      "impact": 5,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Requires documentary proof of citizenship, in person, to register for federal elections; research cited by the Brennan Center finds about 21 million citizens lack ready access to such documents.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/22",
+        "https://www.vote.org/save-act/"
+      ]
+    },
+    "118:H.R. 7109": {
+      "title": "Equal Representation Act",
+      "domain": "Democracy & voting rights",
+      "impact": 5,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Adds a citizenship question to the census and excludes non-citizens from the population counts used to apportion House seats and electoral votes.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/7109"
+      ]
+    },
+    "118:H.R. 192": {
+      "title": "Prohibiting non-citizen voting in D.C. elections",
+      "domain": "D.C. self-government",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Overrides the D.C. Council's law letting non-citizen residents vote in local (not federal) elections, a congressional override of D.C. home rule.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/192"
+      ]
+    },
+    "119:H.R. 884": {
+      "title": "Prohibiting non-citizen voting in D.C. elections",
+      "domain": "D.C. self-government",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Overrides the D.C. Council's law letting non-citizen residents vote in local (not federal) elections, a congressional override of D.C. home rule.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/884"
+      ]
+    },
+    "118:H.J.Res. 24": {
+      "title": "Disapproving D.C. Local Resident Voting Rights Amendment Act",
+      "domain": "D.C. self-government",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Congressional veto of the D.C. Council's law allowing non-citizen residents to vote in local elections.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-joint-resolution/24"
+      ]
+    },
+    "118:H.J.Res. 26": {
+      "title": "Disapproving D.C. Revised Criminal Code Act",
+      "domain": "D.C. self-government",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Congressional veto of the D.C. Council's overhaul of its criminal code.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-joint-resolution/26"
+      ]
+    },
+    "118:H.J.Res. 42": {
+      "title": "Disapproving D.C. police accountability law",
+      "domain": "D.C. self-government",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Congressional veto of the D.C. Council's Comprehensive Policing and Justice Reform Amendment Act.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-joint-resolution/42"
+      ]
+    },
+    "118:H.R. 7511": {
+      "title": "Laken Riley Act",
+      "domain": "Immigrant rights & detention",
+      "impact": 5,
+      "position": "oppose",
+      "summary": "Mandates detention without bond of non-citizens merely arrested for or charged with theft-related offenses, and lets state attorneys general sue to force federal immigration enforcement.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/7511"
+      ]
+    },
+    "119:H.R. 29": {
+      "title": "Laken Riley Act",
+      "domain": "Immigrant rights & detention",
+      "impact": 5,
+      "position": "oppose",
+      "summary": "Mandates detention without bond of non-citizens merely arrested for or charged with theft-related offenses, and lets state attorneys general sue to force federal immigration enforcement.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/29"
+      ]
+    },
+    "119:S. 5": {
+      "title": "Laken Riley Act",
+      "domain": "Immigrant rights & detention",
+      "impact": 5,
+      "position": "oppose",
+      "summary": "Senate version, signed into law: mandatory detention of non-citizens arrested for or charged with theft-related or assault-on-police offenses; state attorney-general standing to sue.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/senate-bill/5"
+      ]
+    },
+    "118:H.R. 2": {
+      "title": "Secure the Border Act",
+      "domain": "Immigrant rights & detention",
+      "impact": 5,
+      "position": "oppose",
+      "summary": "Restarts border-wall construction, restricts asylum eligibility, expands family detention, and mandates E-Verify.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/2"
+      ]
+    },
+    "118:H.R. 2494": {
+      "title": "POLICE Act",
+      "domain": "Immigrant rights & detention",
+      "impact": 4,
+      "misleading_title": true,
+      "summary": "Despite the policing acronym, an immigration bill: makes assaulting a law-enforcement officer a ground for inadmissibility and deportation, layering deportation onto criminal punishment.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/2494"
+      ]
+    },
+    "118:H.R. 7343": {
+      "title": "Detain and Deport Illegal Aliens Who Assault Cops Act",
+      "domain": "Immigrant rights & detention",
+      "impact": 4,
+      "summary": "Mandates immigration detention of non-citizens arrested for, charged with, or convicted of assaulting a police officer, without waiting for a conviction.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/7343"
+      ]
+    },
+    "118:H.R. 7909": {
+      "title": "Violence Against Women by Illegal Aliens Act",
+      "domain": "Immigrant rights & detention",
+      "impact": 4,
+      "misleading_title": true,
+      "summary": "An immigration-enforcement bill, not a violence-prevention or survivor-support bill: adds sex-offense and domestic-violence grounds for inadmissibility and deportation, reaching people who admit to the 'essential elements' of an offense without a conviction.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/7909"
+      ]
+    },
+    "119:H.R. 30": {
+      "title": "Preventing Violence Against Women by Illegal Aliens Act",
+      "domain": "Immigrant rights & detention",
+      "impact": 4,
+      "misleading_title": true,
+      "summary": "An immigration-enforcement bill, not a violence-prevention or survivor-support bill: adds sex-offense and domestic-violence grounds for inadmissibility and deportation, reaching people who admit to the 'essential elements' of an offense without a conviction.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/30"
+      ]
+    },
+    "118:H.R. 6976": {
+      "title": "Protect Our Communities from DUIs Act",
+      "domain": "Immigrant rights & detention",
+      "impact": 4,
+      "misleading_title": true,
+      "summary": "An immigration bill, not a traffic-safety bill: makes any drunk-driving conviction a ground for inadmissibility and deportation.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6976"
+      ]
+    },
+    "119:H.R. 875": {
+      "title": "Protect Our Communities from DUIs Act",
+      "domain": "Immigrant rights & detention",
+      "impact": 4,
+      "misleading_title": true,
+      "summary": "An immigration bill, not a traffic-safety bill: makes any drunk-driving conviction a ground for inadmissibility and deportation.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/875"
+      ]
+    },
+    "119:H.R. 1689": {
+      "title": "Temporary Protected Status for Haiti",
+      "domain": "Immigrant rights & detention",
+      "impact": 4,
+      "position": "support",
+      "summary": "Requires DHS to designate Haiti for Temporary Protected Status, shielding Haitians in the U.S. from deportation.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1689"
+      ]
+    },
+    "118:H.R. 467": {
+      "title": "HALT Fentanyl Act",
+      "domain": "Policing & criminal legal system",
+      "impact": 4,
+      "summary": "Permanently places all fentanyl-related substances in Schedule I, extending drug-war mandatory minimum sentences to analogues; civil-rights and public-health groups opposed it.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/467"
+      ]
+    },
+    "119:H.R. 27": {
+      "title": "HALT Fentanyl Act",
+      "domain": "Policing & criminal legal system",
+      "impact": 4,
+      "summary": "Permanently places all fentanyl-related substances in Schedule I, extending drug-war mandatory minimum sentences to analogues; civil-rights and public-health groups opposed it.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/27"
+      ]
+    },
+    "119:S. 331": {
+      "title": "HALT Fentanyl Act",
+      "domain": "Policing & criminal legal system",
+      "impact": 4,
+      "summary": "Senate version, signed into law: permanent Schedule I class-wide scheduling of fentanyl-related substances with mandatory minimums.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/senate-bill/331"
+      ]
+    },
+    "118:H.R. 26": {
+      "title": "Born-Alive Abortion Survivors Protection Act",
+      "domain": "Reproductive freedom",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Adds criminal penalties for providers around care that existing law (the 2002 Born-Alive Infants Protection Act) already requires; reproductive-rights groups call it a vehicle to stigmatize abortion.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/26"
+      ]
+    },
+    "119:H.R. 21": {
+      "title": "Born-Alive Abortion Survivors Protection Act",
+      "domain": "Reproductive freedom",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Adds criminal penalties for providers around care that existing law (the 2002 Born-Alive Infants Protection Act) already requires; reproductive-rights groups call it a vehicle to stigmatize abortion.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/21"
+      ]
+    },
+    "118:H.R. 734": {
+      "title": "Protection of Women and Girls in Sports Act",
+      "domain": "LGBTQ+ rights",
+      "impact": 4,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Makes it a Title IX violation for federally funded schools to let transgender girls and women play on girls' and women's teams.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/734"
+      ]
+    },
+    "119:H.R. 28": {
+      "title": "Protection of Women and Girls in Sports Act",
+      "domain": "LGBTQ+ rights",
+      "impact": 4,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Makes it a Title IX violation for federally funded schools to let transgender girls and women play on girls' and women's teams.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/28"
+      ]
+    },
+    "119:H.R. 3492": {
+      "title": "Protect Children's Innocence Act",
+      "domain": "LGBTQ+ rights",
+      "impact": 5,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Makes providing gender-affirming medical care to minors a federal crime.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3492"
+      ]
+    },
+    "119:H.R. 498": {
+      "title": "Do No Harm in Medicaid Act",
+      "domain": "LGBTQ+ rights",
+      "impact": 4,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Bars Medicaid and CHIP from covering gender-affirming care for minors.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/498"
+      ]
+    },
+    "118:H.R. 5": {
+      "title": "Parents Bill of Rights Act",
+      "domain": "Civil rights & equal protection",
+      "impact": 3,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Requires schools to publish curricula and library catalogs and to notify parents on gender-identity matters; education and civil-liberties groups warned it fuels book bans and forced outing of LGBTQ students.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/5"
+      ]
+    },
+    "119:H.R. 1526": {
+      "title": "No Rogue Rulings Act",
+      "domain": "Courts & rule of law",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Bars district courts from issuing nationwide injunctions, removing a main judicial check on unlawful executive actions.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1526"
+      ]
+    },
+    "118:H.R. 8282": {
+      "title": "Illegitimate Court Counteraction Act",
+      "domain": "Courts & rule of law",
+      "impact": 4,
+      "summary": "Sanctions International Criminal Court personnel who investigate U.S. or allied (Israeli) officials.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/8282"
+      ]
+    },
+    "119:H.R. 23": {
+      "title": "Illegitimate Court Counteraction Act",
+      "domain": "Courts & rule of law",
+      "impact": 4,
+      "summary": "Sanctions International Criminal Court personnel who investigate U.S. or allied (Israeli) officials.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/23"
+      ]
+    },
+    "118:H.R. 8034": {
+      "title": "Israel Security Supplemental Appropriations Act, 2024",
+      "domain": "Israel–Palestine & Gaza",
+      "impact": 4,
+      "summary": "Emergency military aid to Israel during the Gaza war, with some humanitarian funding; direction left to the benchmark votes.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/8034"
+      ]
+    },
+    "118:H.R. 8369": {
+      "title": "Israel Security Assistance Support Act",
+      "domain": "Israel–Palestine & Gaza",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Compels delivery of weapons shipments to Israel that the administration had paused over civilian-harm concerns in Rafah.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/8369"
+      ]
+    },
+    "118:H.Con.Res. 9": {
+      "title": "Denouncing the horrors of socialism",
+      "domain": "Red-scare & culture-war messaging",
+      "impact": 2,
+      "position": "oppose",
+      "summary": "Messaging resolution equating socialism with authoritarian regimes; aimed at democratic socialists such as AOC (and, later, Mamdani).",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-concurrent-resolution/9"
+      ]
+    },
+    "119:H.Con.Res. 58": {
+      "title": "Denouncing the horrors of socialism",
+      "domain": "Red-scare & culture-war messaging",
+      "impact": 2,
+      "position": "oppose",
+      "summary": "Messaging resolution equating socialism with authoritarian regimes, reintroduced during Mamdani's mayoral run.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/58"
+      ]
+    },
+    "119:H.Res. 1490": {
+      "title": "Condemnation of socialism in all its forms",
+      "domain": "Red-scare & culture-war messaging",
+      "impact": 2,
+      "position": "oppose",
+      "summary": "Messaging resolution condemning socialism.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-resolution/1490"
+      ]
+    },
+    "119:H.R. 276": {
+      "title": "Gulf of America Act",
+      "domain": "Red-scare & culture-war messaging",
+      "impact": 2,
+      "position": "oppose",
+      "summary": "Codifies the executive order renaming the Gulf of Mexico.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/276"
+      ]
+    },
+    "119:H.R. 1": {
+      "title": "One Big Beautiful Bill Act",
+      "domain": "Health care & safety net",
+      "impact": 5,
+      "position": "oppose",
+      "summary": "Budget reconciliation law: extends tax cuts weighted to the wealthy, cuts Medicaid and SNAP through work requirements and cost shifts, and adds large immigration-enforcement and detention funding.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1"
+      ]
+    },
+    "119:H.R. 4": {
+      "title": "Rescissions Act of 2025",
+      "domain": "Checks & balances / executive power",
+      "impact": 4,
+      "position": "oppose",
+      "summary": "Rescinds previously appropriated funding for foreign aid and public broadcasting at the administration's request.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4"
+      ]
+    },
+    "119:H.R. 2550": {
+      "title": "Protect America's Workforce Act",
+      "domain": "Labor & workers' rights",
+      "impact": 4,
+      "position": "support",
+      "summary": "Nullifies the executive order that stripped collective-bargaining rights from most federal unions; reached the floor by discharge petition.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2550"
+      ]
+    },
+    "119:H.R. 5408": {
+      "title": "Faster Labor Contracts Act",
+      "domain": "Labor & workers' rights",
+      "impact": 4,
+      "position": "support",
+      "summary": "Sets deadlines for bargaining a first union contract after workers organize, with mediation and binding arbitration if employers stall.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5408"
+      ]
+    },
+    "118:H.R. 497": {
+      "title": "Freedom for Health Care Workers Act",
+      "domain": "Public health & science",
+      "impact": 3,
+      "misleading_title": true,
+      "summary": "A public-health rollback rather than a worker-rights bill: ends the CMS COVID-19 vaccination requirement for staff at Medicare- and Medicaid-funded facilities.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/497"
+      ]
+    },
+    "118:H.R. 6918": {
+      "title": "Supporting Pregnant and Parenting Women and Families Act",
+      "domain": "Reproductive freedom",
+      "impact": 4,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Lets states spend TANF anti-poverty funds on anti-abortion crisis pregnancy centers.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6918"
+      ]
+    },
+    "119:H.R. 6945": {
+      "title": "Supporting Pregnant and Parenting Women and Families Act",
+      "domain": "Reproductive freedom",
+      "impact": 4,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Lets states spend TANF anti-poverty funds on anti-abortion crisis pregnancy centers.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6945"
+      ]
+    },
+    "118:H.R. 6914": {
+      "title": "Pregnant Students' Rights Act",
+      "domain": "Reproductive freedom",
+      "impact": 3,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Requires colleges to inform students of rights and resources framed around continuing a pregnancy; Democrats opposed it near-unanimously as steering students away from abortion information.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6914"
+      ]
+    },
+    "119:H.R. 6359": {
+      "title": "Pregnant Students' Rights Act",
+      "domain": "Reproductive freedom",
+      "impact": 3,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Requires colleges to inform students of rights and resources framed around continuing a pregnancy; Democrats opposed it near-unanimously as steering students away from abortion information.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6359"
+      ]
+    },
+    "118:H.R. 1": {
+      "title": "Lower Energy Costs Act",
+      "domain": "Climate & environment",
+      "impact": 4,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Fossil-fuel expansion package: mandates oil and gas lease sales, weakens NEPA environmental review, and repeals parts of the Inflation Reduction Act's climate programs.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/1"
+      ]
+    },
+    "119:H.R. 5184": {
+      "title": "Affordable HOMES Act",
+      "domain": "Climate & environment",
+      "impact": 4,
+      "misleading_title": true,
+      "summary": "A climate rollback framed as housing affordability: repeals the Energy Department's authority to set energy-conservation standards for manufactured housing and blocks its 2022 standards rule.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5184/text",
+        "https://www.cbo.gov/publication/61974"
+      ]
+    },
+    "118:H.R. 9495": {
+      "title": "Stop Terror-Financing and Tax Penalties on American Hostages Act",
+      "domain": "Civil liberties, privacy & surveillance",
+      "impact": 4,
+      "position": "oppose",
+      "misleading_title": true,
+      "summary": "Pairs tax-deadline relief for hostages with a power for the Treasury Secretary to strip tax-exempt status from any nonprofit it designates 'terrorist supporting', with minimal due process; civil-rights groups call it the 'nonprofit killer'.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/9495",
+        "https://www.naacpldf.org/hr-9495-a-threat-to-civil-rights-racial-justice-organizations/",
+        "https://www.nonprofitvote.org/whats-the-nonprofit-killer-bill/"
+      ]
+    },
+    "118:H.R. 6408": {
+      "title": "Terminating tax-exempt status of 'terrorist supporting organizations'",
+      "domain": "Civil liberties, privacy & surveillance",
+      "impact": 4,
+      "summary": "Lets the Treasury Secretary designate a nonprofit as 'terrorist supporting' and revoke its tax exemption: the mechanism later folded into H.R. 9495, the 'nonprofit killer' bill.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6408"
+      ]
+    },
+    "118:H.Res. 1102": {
+      "title": "Further Consolidated Appropriations Act, 2024 (concurrence)",
+      "domain": "Taxes, budget & appropriations",
+      "impact": 4,
+      "summary": "Final FY2024 spending package (Defense, Homeland Security, Labor-HHS, State-Foreign Operations and others), including a one-year ban on funding UNRWA, the main UN aid agency for Palestinians in Gaza.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/2882"
+      ]
+    }
+  }
+}

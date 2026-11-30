@@ -14,9 +14,11 @@ mobile-first interactive dashboard on GitHub Pages.
 | Path | What it is |
 |---|---|
 | `scripts/fetch_votes.py` | Incremental fetcher/parser (stdlib only, no deps) |
-| `scripts/score_risk.py` | Democracy-risk scorer (5×5 risk matrix, see below) |
-| `config/risk_rubric.json` | Editable keyword rubric → impact scores |
-| `config/risk_overrides.json` | Hand-curated per-vote score overrides |
+| `scripts/score_risk.py` | Progressive-alignment scorer (5×5 risk matrix, see below) |
+| `config/benchmarks.json` | Benchmark members whose votes are recorded on every roll call (AOC + progressive bloc) |
+| `config/bill_stances.json` | Curated reading of measures whose titles hide their substance (domain, stakes, position, plain-language summary, sources) |
+| `config/risk_rubric.json` | Editable keyword rubric → policy domain and stakes |
+| `config/risk_overrides.json` | Hand-curated per-vote overrides |
 | `data/salinas_votes.csv` | Flat export — roll, date, bill, subject, her vote, party breakdown, pass/fail |
 | `data/salinas_votes.json` | Same data plus metadata |
 | `data/salinas_votes_scored.csv/.json` | Above + risk columns, consumed by the dashboard |
@@ -25,10 +27,10 @@ mobile-first interactive dashboard on GitHub Pages.
 
 ## CSV columns
 
-`year, roll, date, time, congress, session, bill, question, subject, vote_type,
-salinas_vote, dem_yea, dem_nay, dem_present, dem_nv, rep_yea, rep_nay, rep_present,
-rep_nv, ind_yea, ind_nay, ind_present, ind_nv, total_yea, total_nay, total_present,
-total_nv, party_breakdown, result, passed`
+`year, roll, date, time, congress, session, bill, question, subject, amendment_author,
+vote_type, salinas_vote, aoc_vote, bloc_yea, bloc_nay, dem_yea, dem_nay, dem_present,
+dem_nv, rep_yea, rep_nay, rep_present, rep_nv, ind_yea, ind_nay, ind_present, ind_nv,
+total_yea, total_nay, total_present, total_nv, party_breakdown, result, passed`
 
 Notes on the raw values:
 
@@ -38,13 +40,24 @@ Notes on the raw values:
 - Speaker elections record the candidate's surname (e.g. `Jeffries`) as the vote.
 - `party_breakdown` is a compact `D yea-nay; R yea-nay; I yea-nay` summary; the
   per-party integer columns carry the full detail.
+- `aoc_vote` is Rep. Ocasio-Cortez's recorded vote; `bloc_yea`/`bloc_nay` count the
+  other benchmark members' votes. The JSON carries every benchmark member's vote under
+  `benchmark_votes`. Editing `config/benchmarks.json` triggers an automatic backfill
+  on the next fetch.
+- Amendment votes have no `subject` in the Clerk feed; `amendment_author` (e.g.
+  `Boebert of Colorado Part A Amendment No. 1`) is the only clue to what was voted on.
 
 ## The dashboard
 
 Interactive, mobile-optimized, Tableau-style: every chart, stat, and list re-renders
 against the same filter slice (year, her vote, party alignment, free-text search).
 
-- KPI tiles: roll calls, participation, party unity, breaks with party
+- KPI tiles: roll calls, participation, party unity, breaks with party; AOC agreement,
+  stakes-weighted progressive alignment, breaks from the benchmark
+- Progressive-alignment risk matrix and a by-domain divergence chart (tap to filter)
+- Highest-risk breaks, ranked by stakes × consequence
+- "Titles that hide their substance": curated misleading titles plus auto-detected
+  pro-sounding titles the benchmark opposed
 - Roll calls per month · her vote split · party-unity trend · outcome win-rate
 - A dedicated list of every vote where she broke with the Democratic majority
 - Full searchable record with party breakdowns, plus CSV/JSON download
@@ -73,43 +86,81 @@ the default workflow token; the Pages “GitHub Actions” source does not, beca
 Data refreshes twice a day (06:17 & 18:17 UTC); the workflow can also be run
 manually from the Actions tab.
 
-## Democracy-risk matrix
+## Progressive-alignment risk matrix
 
-Each roll call is placed on a traditional 5×5 risk matrix scoring **exposure of
-liberal-democratic institutions** — deliberately a transparent heuristic, not a
-black-box judgment:
+The matrix asks one question: **when Salinas breaks from the progressive position,
+how much does it matter?** It is openly normative. The benchmark is
+**Rep. Alexandria Ocasio-Cortez's recorded vote** on the same roll call, with a
+progressive bloc (Omar, Tlaib, Pressley, Lee, Ramirez, Casar, Jayapal) as fallback
+when AOC did not vote. **Zohran Mamdani** casts no House votes, so his platform (rent
+freeze, fare-free buses, $30 minimum wage, universal child care, taxing millionaires
+and corporations, refusing ICE cooperation, criticism of the Gaza war) shapes the policy
+domains and their stakes instead.
 
-- **Impact (1–5)** — how democracy-relevant the measure is, from the keyword
-  rubric in `config/risk_rubric.json` matched against the bill/question/subject:
-  elections & voting rights (5), checks & balances / executive power (5),
-  judiciary & rule of law (4), civil liberties & surveillance (4), civil rights
-  (4), transparency & ethics (3), immigration enforcement (3), domestic use of
-  force (3); everything else defaults to routine (1). The highest matching
-  domain wins.
-- **Likelihood / advancement (1–5)** — how far the vote actually moved the
-  measure toward taking effect: failed (1); procedural or amendment win, incl.
-  “providing for consideration” rules (2); House passage, Senate + president
-  still ahead (3, or 4 with a veto-proof margin); veto override, concurrence
-  sending a bill to the president, or a self-executing House resolution —
-  impeachment articles, contempt findings, committee-creating rules (5).
-- **Score = impact × likelihood**, banded **Low ≤ 4 · Moderate 5–9 ·
-  High 10–16 · Critical ≥ 17**.
+### Reading each roll call
 
-Three honest caveats, also shown in the dashboard footer:
+1. **Domain and stakes (impact 1-5).** A curated reading in
+   `config/bill_stances.json` wins. Otherwise the keyword rubric in
+   `config/risk_rubric.json` applies, with whole-word matching after known
+   false-positive phrases are stripped. Rules ("providing for consideration of …")
+   inherit the reading of the bills they bring to the floor. Amendment votes inherit
+   their parent bill's domain one stakes level lower, because the feed does not say
+   what an amendment does.
+2. **Polarity.** Yea on passage advances a measure. Yea on a motion to recommit,
+   commit, table, or refer obstructs it. A curated `support`/`oppose` stance is
+   translated per question.
+3. **Progressive position.** Taken from, in order:
+   - a per-vote override;
+   - the curated stance (a bundled rule inherits it only when every bill it brings
+     up is curated the same way);
+   - AOC's vote;
+   - a two-thirds bloc majority.
+4. **Alignment:** Aligned, Misaligned, Abstained (Present / Not Voting), or No stance
+   (Speaker elections, quorum calls, adjournment).
 
-1. The matrix scores **salience, not direction** — it flags that a vote touched
-   democratic machinery, not which way. Her vote is displayed beside every
-   flagged measure so readers judge direction themselves.
-2. Keyword matching over the Clerk's terse vote descriptions **will miss
-   measures whose titles hide their substance** (and occasionally over-flag).
-   That is what `config/risk_overrides.json` is for: pin any vote's impact,
-   likelihood, domain, or add a note, keyed `"<year>-<roll>"`. Overrides always
-   win.
-3. “Risk to liberal democracy” is an analytical lens, not a neutral fact. The
-   rubric is in version control precisely so every scoring decision is
-   inspectable, editable, and attributable.
+### Scoring
 
-Re-score after editing the rubric or overrides (no network needed):
+- **Impact**: stakes, as above.
+- **Likelihood**: the *consequence of her vote*.
+  - If her side lost, the vote was a signal only and scores 1.
+  - If her side prevailed, it scores the stage of the question: procedural,
+    amendment, or opinion-only resolution 2; House passage 3; veto-proof 4; sends the
+    measure to the president or self-executes 5.
+  - Add 1 when she crossed party lines and the crossing Democrats were numerous enough
+    to decide the outcome.
+- **Score** = impact × likelihood, **on breaks only**. Bands: **Low ≤ 4 ·
+  Moderate 5–9 · High 10–16 · Critical ≥ 17**. Aligned votes are counted, not
+  plotted.
+- **Stakes-weighted alignment** = Σ impact of aligned votes ÷ Σ impact of all
+  benchmarked votes.
+
+### Reading titles
+
+Republican and bipartisan bills often carry titles that misstate their substance. The
+Protecting Privacy in Purchases Act (H.R. 1181, 119th) is not a consumer-privacy law.
+It bars card networks from using the firearm-retailer merchant category code that could
+flag suspicious bulk gun purchases. The scorer surfaces these cases in two ways:
+
+- `misleading_title` / `title_flag` come from the curated reading. A flag such as
+  "Title reads as Civil liberties…; substance is Gun violence prevention" is shown
+  wherever the keyword reading of the title disagrees with the curated substance.
+- An automatic hint, "Pro-sounding title the progressive benchmark opposed", fires on
+  passage votes whose short title uses branding words (*freedom, protect, save,
+  reliable, affordable…*) and which the benchmark voted against. It is a prompt to read
+  the text, not a finding.
+
+### Caveats
+
+1. AOC is a benchmark, not an oracle. She is sometimes criticized from her left, and
+   she occasionally votes for procedural or coalition reasons. The `left_split` field
+   marks votes where the bloc itself divided.
+2. Amendment votes (about a third of the record) carry no description in the Clerk
+   feed, so their direction rests entirely on the benchmark votes.
+3. Curated readings are judgments with sources attached. Add or correct them in
+   `config/bill_stances.json`. The scorer prints any curated stance that contradicts
+   the benchmark vote, for review.
+
+Re-score after editing any config file (no network needed):
 
 ```bash
 python3 scripts/score_risk.py
