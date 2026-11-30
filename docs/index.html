@@ -205,7 +205,7 @@ footer a { color: var(--text-secondary); }
   <header class="site">
     <h1>Andrea Salinas — House Voting Record</h1>
     <div class="sub">Democrat · Oregon 6th District · Bioguide S001226</div>
-    <div class="sub" style="font-size:.82rem">Benchmarked against the liberal benchmark's recorded votes (progressive-bloc fallback) · Zohran Mamdani's platform informs policy stakes</div>
+    <div class="sub" style="font-size:.82rem">Benchmarked against the liberal bloc: its recorded House votes and its platform</div>
     <div class="meta" id="updated">Loading…</div>
   </header>
 
@@ -223,14 +223,14 @@ footer a { color: var(--text-secondary); }
       <option value="with">Voted with Democrats</option>
       <option value="broke">Broke with Democrats</option>
     </select>
-    <select id="bandFilter" aria-label="Filter by liberal benchmark">
-      <option value="">Benchmark: all</option>
-      <option value="broke">Broke from benchmark</option>
+    <select id="bandFilter" aria-label="Filter by liberal bloc alignment">
+      <option value="">Liberal bloc: all</option>
+      <option value="broke">Broke from liberal bloc</option>
       <option value="Critical">Breaks: Critical</option>
       <option value="High">Breaks: High</option>
       <option value="Moderate">Breaks: Moderate</option>
       <option value="Low">Breaks: Low</option>
-      <option value="Aligned">Aligned with benchmark</option>
+      <option value="Aligned">With liberal bloc</option>
       <option value="Not scored">Not scored</option>
     </select>
     <select id="domainFilter" aria-label="Filter by policy domain">
@@ -249,11 +249,11 @@ footer a { color: var(--text-secondary); }
       <div class="tile"><div class="label">Broke with party</div><div class="value" id="kBroke">–</div><div class="note">votes against Dem majority</div></div>
     </section>
 
-    <div class="section-label" id="benchLabel">Liberal benchmark</div>
-    <section class="kpis bench" aria-label="Liberal benchmark statistics">
-      <div class="tile"><div class="label">Benchmark agreement</div><div class="value" id="kBench">–</div><div class="note" id="kBenchNote">shared Yea/Nay votes with the liberal benchmark</div></div>
-      <div class="tile"><div class="label">Stakes-weighted alignment</div><div class="value" id="kAlign">–</div><div class="note">with the progressive position, weighted by stakes</div></div>
-      <div class="tile"><div class="label">Breaks from benchmark</div><div class="value" id="kBreaks">–</div><div class="note" id="kBreaksNote">votes against the progressive position</div></div>
+    <div class="section-label" id="benchLabel">Liberal bloc</div>
+    <section class="kpis bench" aria-label="Liberal bloc statistics">
+      <div class="tile"><div class="label">Liberal bloc agreement</div><div class="value" id="kBench">–</div><div class="note" id="kBenchNote">shared Yea/Nay votes with the liberal bloc</div></div>
+      <div class="tile"><div class="label">Stakes-weighted alignment</div><div class="value" id="kAlign">–</div><div class="note">with the liberal bloc's position, weighted by stakes</div></div>
+      <div class="tile"><div class="label">Breaks from liberal bloc</div><div class="value" id="kBreaks">–</div><div class="note" id="kBreaksNote">votes against the liberal bloc's position</div></div>
       <div class="tile"><div class="label">High / Critical breaks</div><div class="value" id="kHC">–</div><div class="note">stakes × consequence ≥ 10</div></div>
     </section>
 
@@ -290,21 +290,21 @@ footer a { color: var(--text-secondary); }
     <div class="grid2" id="riskGrid">
       <section class="card">
         <h2>Progressive-alignment risk matrix</h2>
-        <p class="desc">Each cell counts votes where she broke from the progressive position. Up: stakes of the measure. Right: consequence of her vote (did her side prevail, and how far did that carry the measure). Tap a cell to filter the page; tap again to clear.</p>
+        <p class="desc">Each cell counts votes where she broke from the liberal bloc's position. Up: stakes of the measure. Right: consequence of her vote (did her side prevail, and how far did that carry the measure). Tap a cell to filter the page; tap again to clear.</p>
         <div id="chMatrix"></div>
         <details class="tablev"><summary>View data table</summary><div class="twrap"></div></details>
       </section>
 
       <section class="card">
         <h2>Where she diverges, by policy domain</h2>
-        <p class="desc">Share of benchmarked votes cast with the progressive position, weakest first. Tap a row to filter by that domain.</p>
+        <p class="desc">Share of benchmarked votes cast with the liberal bloc's position, weakest first. Tap a row to filter by that domain.</p>
         <div id="chDomain"></div>
         <details class="tablev"><summary>View data table</summary><div class="twrap"></div></details>
       </section>
     </div>
 
     <section class="card" id="hrCard">
-      <h2>Highest-risk breaks from the liberal benchmark</h2>
+      <h2>Highest-risk breaks from the liberal bloc</h2>
       <p class="desc" id="hrDesc"></p>
       <div class="vote-list" id="hrList"></div>
       <button class="morebtn" id="hrMore" hidden>Show more</button>
@@ -316,7 +316,7 @@ footer a { color: var(--text-secondary); }
       <div class="vote-list" id="mtList"></div>
       <button class="morebtn" id="mtMore" hidden>Show more</button>
       <details class="subtle-list" id="autoFlagWrap">
-        <summary id="autoFlagSum">Auto-detected: pro-sounding titles the benchmark opposed</summary>
+        <summary id="autoFlagSum">Auto-detected: pro-sounding titles the liberal bloc opposed</summary>
         <div class="vote-list" id="autoFlagList"></div>
       </details>
     </section>
@@ -339,7 +339,7 @@ footer a { color: var(--text-secondary); }
     <footer>
       Source: <a href="https://clerk.house.gov/Votes" rel="noopener">Clerk of the U.S. House — roll-call vote XML (EVS)</a>.
       Refreshed daily via GitHub Actions. “Party unity” compares her Yea/Nay votes with the majority position of voting House Democrats on each roll call; quorum calls and votes where she did not vote Yea/Nay are excluded from unity math.
-      The progressive-alignment matrix is a transparent, openly normative heuristic. The progressive position on each roll call comes from, in order: a per-vote override, a curated reading of the measure (translated per question: Yea on passage advances a bill, Yea on a motion to recommit, table, or refer obstructs it), the liberal benchmark's recorded vote, or the majority of a seven-member progressive bloc. Stakes come from the curated reading or an editable keyword rubric whose domains follow the liberal benchmark's and Zohran Mamdani's platforms. Consequence is the legislative stage of the question when her side prevailed (1 when it lost, +1 when crossover Democrats decided the outcome; opinion-only resolutions count as procedural). Score = stakes × consequence on her breaks only. Amendment votes carry no description in the Clerk feed, so their direction rests on the benchmark votes alone. The benchmark is a lens, not a neutral fact: its own votes are sometimes contested on the left. Rubric, curated readings, benchmarks, and overrides live in the repo's <code>config/</code> folder.
+      The progressive-alignment matrix is a transparent, openly normative heuristic. The liberal bloc's position on each roll call comes from, in order: a per-vote override, a curated reading of the measure (translated per question: Yea on passage advances a bill, Yea on a motion to recommit, table, or refer obstructs it), the bloc's benchmark vote, or the majority of the rest of the bloc. Stakes come from the curated reading or an editable keyword rubric whose domains follow the liberal bloc's platform. Consequence is the legislative stage of the question when her side prevailed (1 when it lost, +1 when crossover Democrats decided the outcome; opinion-only resolutions count as procedural). Score = stakes × consequence on her breaks only. Amendment votes carry no description in the Clerk feed, so their direction rests on the liberal bloc's votes alone. The bloc is a lens, not a neutral fact: its own votes are sometimes contested on the left. Rubric, curated readings, benchmarks, and overrides live in the repo's <code>config/</code> folder.
       This is an independent, unofficial tracker.
     </footer>
   </main>
@@ -381,7 +381,7 @@ fetch("data/salinas_votes_scored.json")
     } else {
       const b = payload.benchmark || {};
       document.getElementById("benchLabel").textContent =
-        (b.label || "Liberal benchmark") + " · recorded votes" + (b.bloc_size ? ", with a " + b.bloc_size + "-member progressive-bloc fallback" : "");
+        (b.label || "Liberal bloc") + " · recorded House votes";
     }
     document.getElementById("updated").textContent =
       "Data through " + (ALL.length ? ALL[ALL.length - 1].date : "–") +
@@ -522,7 +522,7 @@ function renderBenchKPIs(data) {
   const wAl = scored.filter(v => !v.broke).reduce((s, v) => s + v.risk_impact, 0);
   const breaks = data.filter(v => v.broke);
   document.getElementById("kBench").textContent = both.length ? fmtPct(agree / both.length) : "–";
-  document.getElementById("kBenchNote").textContent = fmtInt(both.length) + " shared Yea/Nay votes with the liberal benchmark";
+  document.getElementById("kBenchNote").textContent = fmtInt(both.length) + " shared Yea/Nay votes with the liberal bloc";
   document.getElementById("kAlign").textContent = wAll ? fmtPct(wAl / wAll) : "–";
   document.getElementById("kBreaks").textContent = fmtInt(breaks.length);
   document.getElementById("kBreaksNote").textContent = "of " + fmtInt(scored.length) + " benchmarked votes";
@@ -846,7 +846,7 @@ function chartMatrix(data) {
   const m = { l: 46, t: 6, b: 40 };
   const cs = Math.min((W - m.l - 6) / 5, 58);
   const H = m.t + cs * 5 + m.b;
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Risk matrix of breaks from the liberal benchmark: stakes by consequence, cell counts" }, host);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Risk matrix of breaks from the liberal bloc: stakes by consequence, cell counts" }, host);
   for (let i = 5; i >= 1; i--) {
     const y = m.t + (5 - i) * cs;
     el("text", { x: m.l - 8, y: y + cs / 2 + 3.5, "text-anchor": "end", "font-size": 11, fill: css("--text-muted") }, svg).textContent = i;
@@ -904,7 +904,7 @@ function chartDomain(data) {
   const m = { l: narrow ? 150 : 210, r: 78, t: 4 };
   const H = m.t + rowH * rows.length + 6;
   const iw = W - m.l - m.r;
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Bar chart of alignment with the progressive position by policy domain" }, host);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Bar chart of alignment with the liberal bloc by policy domain" }, host);
   const color = css("--series-dem");
   el("line", { x1: m.l, x2: m.l, y1: 2, y2: H - 4, stroke: css("--baseline"), "stroke-width": 1 }, svg);
   rows.forEach((r, i) => {
@@ -925,7 +925,7 @@ function chartDomain(data) {
     g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
     g.addEventListener("pointermove", e => showTip(e.clientX, e.clientY, r.name, [
       { color, value: fmtInt(r.al), label: "aligned" },
-      { value: fmtInt(r.br), label: "breaks from benchmark" },
+      { value: fmtInt(r.br), label: "breaks from liberal bloc" },
     ]));
     g.addEventListener("pointerleave", hideTip);
   });
@@ -939,7 +939,7 @@ function renderHighRisk(data) {
     .sort((a, b) => b.risk_score - a.risk_score || (b.date > a.date ? 1 : b.date < a.date ? -1 : b.roll - a.roll));
   const hc = hr.filter(v => v.risk_score >= 10).length;
   document.getElementById("hrDesc").textContent =
-    fmtInt(hr.length) + " votes against the progressive position under the current filters (" + fmtInt(hc) +
+    fmtInt(hr.length) + " votes against the liberal bloc's position under the current filters (" + fmtInt(hc) +
     " High/Critical), ranked by stakes × consequence";
   const list = document.getElementById("hrList");
   clear2(list);
@@ -975,7 +975,7 @@ function renderMisleading(data) {
   if (!curated.length) { const d = document.createElement("div"); d.className = "count-note"; d.textContent = "None under the current filters."; list.appendChild(d); }
   const auto = dedupeMeasures(data.filter(v => (v.title_flag || "").startsWith("Pro-sounding")));
   document.getElementById("autoFlagSum").textContent =
-    "Auto-detected: " + fmtInt(auto.length) + " pro-sounding titles the benchmark opposed (check the text)";
+    "Auto-detected: " + fmtInt(auto.length) + " pro-sounding titles the liberal bloc opposed (check the text)";
   const al = document.getElementById("autoFlagList");
   clear2(al);
   auto.forEach(v => al.appendChild(voteItem(v)));
@@ -1020,6 +1020,8 @@ function voteItem(v) {
       srcs.forEach((u, i) => {
         let host = u;
         try { host = new URL(u).hostname.replace(/^www\./, ""); } catch (e) { /* keep raw */ }
+        // member-office sites (e.g. someone.house.gov) are shown by chamber, not by name
+        host = host.replace(/^(?!clerk\.|rules\.|democraticwhip\.|democrats-[a-z]+\.|financialservices\.|science\.|naturalresources\.|veterans\.)[a-z-]+\.(house|senate)\.gov$/, "$1.gov");
         const a = document.createElement("a"); a.href = u; a.rel = "noopener"; a.target = "_blank"; a.textContent = host;
         if (i) d.appendChild(document.createTextNode(" · "));
         d.appendChild(a);
@@ -1037,7 +1039,7 @@ function voteItem(v) {
   if (HAS_RISK && v.benchmark_vote && v.benchmark_vote !== v.salinas_vote) {
     const ap = document.createElement("span");
     ap.className = "pill " + (v.benchDir === "Yea" ? "yea" : v.benchDir === "Nay" ? "nay" : "nv");
-    ap.textContent = "Liberal benchmark: " + v.benchmark_vote;
+    ap.textContent = "Liberal bloc: " + v.benchmark_vote;
     badges.appendChild(ap);
   }
   const res = document.createElement("span");
@@ -1051,11 +1053,11 @@ function voteItem(v) {
     badges.appendChild(bk);
   }
   if (HAS_RISK && (v.alignment === "Aligned" || v.broke)) {
-    const srcLabel = { curated: "curated reading", benchmark: "the liberal benchmark's vote", bloc: "progressive bloc", override: "manual override" }[v.position_source] || v.position_source;
+    const srcLabel = { curated: "curated reading", benchmark: "the liberal bloc's benchmark vote", bloc: "the rest of the liberal bloc", override: "manual override" }[v.position_source] || v.position_source;
     const ac = document.createElement("span");
     ac.className = v.broke ? "misaligned" : "aligned";
-    ac.title = "Progressive position: " + v.progressive_position + " (from " + srcLabel + ")" + (v.left_split ? "; the progressive bloc split on this vote" : "");
-    ac.textContent = v.broke ? "✕ broke from progressive position" : "✓ progressive position";
+    ac.title = "Liberal bloc position: " + v.progressive_position + " (from " + srcLabel + ")" + (v.left_split ? "; the liberal bloc split on this vote" : "");
+    ac.textContent = v.broke ? "✕ broke from liberal bloc" : "✓ with liberal bloc";
     badges.appendChild(ac);
   }
   if (HAS_RISK && v.broke) {

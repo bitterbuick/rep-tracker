@@ -17,9 +17,9 @@ Reading each roll call
                     amendment, not what it does.
   progressive       the Yea/Nay a progressive casts on this roll call, from (in
   position          order) a per-vote override, a curated measure stance
-                    translated through polarity, the liberal benchmark member's
-                    recorded vote, or the
-                    majority of the progressive bloc (config/benchmarks.json).
+                    translated through polarity, the liberal bloc's benchmark
+                    vote, or the
+                    majority of the rest of the liberal bloc (config/benchmarks.json).
   alignment         Aligned / Misaligned / Abstained / Unbenchmarked / No stance
 
 The re-aligned risk matrix scores only her breaks from the benchmark:
@@ -281,7 +281,7 @@ def consequence(v, her):
 
 
 def benchmark_position(v, primary_id):
-    """The liberal benchmark's Yea/Nay, else a clear bloc majority.
+    """The liberal bloc's Yea/Nay, else a clear bloc majority.
     Returns (position, source, left_split)."""
     bv = v.get("benchmark_votes") or {}
     primary = yn(bv.get(primary_id, v.get("benchmark_vote", "")))
@@ -434,7 +434,7 @@ def score_vote(v, ctx):
         flag = "Title misstates the substance"
     elif (not measure and not rule and not amendment and pol > 0 and position == "Nay"
           and source in ("benchmark", "bloc") and has_branding(v, compiled)):
-        flag = "Pro-sounding title the liberal benchmark opposed: check the text"
+        flag = "Pro-sounding title the liberal bloc opposed: check the text"
 
     v.update({
         "risk_domain": domain,
@@ -536,17 +536,16 @@ def main():
     for v in payload["votes"]:
         score_vote(v, ctx)
 
-    # Published data names no benchmark member: the dashboard shows the
-    # reference only as "the liberal benchmark".
+    # Published data names no benchmark member: the dashboard shows them
+    # only collectively, as "the liberal bloc".
     payload["benchmark"] = {
-        "label": bench["primary"].get("label", "Liberal benchmark"),
-        "bloc_size": len(bench.get("bloc", [])),
-        "platform_reference": "Zohran Mamdani (NYC mayor) - platform informs domains and stakes; casts no House votes",
+        "label": bench["primary"].get("label", "Liberal bloc"),
+        "bloc_size": len(bench.get("bloc", [])) + 1,
     }
     payload["risk_method"] = (
         "Progressive-alignment matrix. Direction: per-vote override > curated measure stance "
-        "(config/bill_stances.json, translated through question polarity) > the liberal benchmark's recorded vote > "
-        "progressive-bloc majority. Impact = stakes of the measure (curated, else keyword rubric "
+        "(config/bill_stances.json, translated through question polarity) > the liberal bloc's recorded vote > "
+        "liberal-bloc majority. Impact = stakes of the measure (curated, else keyword rubric "
         "config/risk_rubric.json). Likelihood = consequence of her vote (legislative stage if her "
         "side prevailed, 1 if it lost, +1 if crossover Democrats were decisive). Score = impact x "
         "likelihood on votes where she broke from the benchmark. Heuristic - see README."

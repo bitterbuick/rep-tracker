@@ -8,8 +8,8 @@ The script is incremental: previously fetched votes are cached in
 data/salinas_votes.json and only new roll numbers are requested on re-runs.
 Pass --full to refetch everything (e.g. to pick up vote corrections).
 
-The votes of the progressive benchmark members listed in
-config/benchmarks.json (the liberal benchmark member plus a small bloc) are
+The votes of the liberal bloc members listed in
+config/benchmarks.json (the liberal bloc) are
 recorded on every roll call
 under "benchmark_votes". Records that predate a benchmark change are refetched
 automatically, so editing that file needs no --full run.
@@ -230,7 +230,7 @@ def parse_vote_xml(raw, year, num):
     )
     record["passed"] = "Pass" if record["result"].lower().startswith(("passed", "agreed")) else "Fail"
 
-    # Individual votes: Salinas + progressive benchmark members. A member who
+    # Individual votes: Salinas + liberal bloc members. A member who
     # was not seated for the roll is recorded as "" so the record is complete.
     wanted = {BIOGUIDE_ID, *BENCHMARK_IDS}
     found = {}
