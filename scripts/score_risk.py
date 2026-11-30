@@ -65,7 +65,7 @@ RISK_COLUMNS = [
     "risk_domain", "risk_impact", "risk_likelihood", "risk_score", "risk_band",
     "progressive_position", "position_source", "alignment", "left_split",
     "benchmark_conflict", "misleading_title", "title_flag", "measure_summary",
-    "risk_keywords", "bill_url",
+    "explain_what", "explain_intent", "vote_meaning", "risk_keywords", "bill_url",
 ]
 
 YEA = ("Yea", "Aye")
@@ -298,6 +298,44 @@ def benchmark_position(v, primary_id):
 
 # ---------------------------------------------------------------- scoring
 
+def vote_meaning(v):
+    """Plain-language note on what a Yea means for this kind of question."""
+    q = (v.get("question") or "").lower()
+    if any(m in q for m in NO_MEASURE_QUESTIONS):
+        return ""
+    if "table the motion to discharge" in q:
+        return "Yea blocks the effort to force the measure to the floor; Nay lets it proceed."
+    if "motion to table" in q and "reconsider" not in q:
+        return "Motion to table: Yea kills the measure without an up-or-down vote on it; Nay keeps it alive."
+    if "motion to recommit" in q or "motion to commit" in q:
+        return ("Motion to recommit: the minority party's last attempt to send the bill back to committee. "
+                "Yea opposes the bill as written.")
+    if "motion to refer" in q:
+        return "Motion to refer: Yea sends the measure to committee, where it usually dies; Nay keeps it on the floor for a vote."
+    if "motion to discharge" in q:
+        return "Motion to discharge: Yea forces the measure out of committee and onto the floor."
+    if "previous question" in q:
+        return ("Procedural vote on a rule: Yea ends debate and blocks the minority's alternative proposal; "
+                "Nay would let the minority offer one.")
+    if is_rule(v):
+        return "Vote on the rule (the terms of debate) for the bills named; it does not pass them."
+    if is_amendment_vote(q):
+        return "Vote on an amendment to the bill, not on the bill itself."
+    if "objections of the president" in q:
+        return "Veto override: Yea overrides the president's veto (needs two-thirds)."
+    if "concur" in q or "conference report" in q:
+        return "Yea accepts the final House-Senate version; if adopted, it goes to the president."
+    if is_messaging(v):
+        return "Non-binding resolution: adopting it states the House's opinion and has no legal force."
+    if "suspend the rules" in q:
+        return "Fast-track vote under suspension of the rules: needs two-thirds and allows no amendments. Yea passes it."
+    if (v.get("bill") or "").startswith("H.Res."):
+        return "House resolution: it takes effect when the House adopts it. Yea adopts it."
+    if "on passage" in q:
+        return "Final House vote on the bill. Yea passes it."
+    return ""
+
+
 def parent_titles(votes):
     """(congress, bill) -> the measure's own description, taken from any
     non-amendment, non-rule roll call on it. Amendment votes carry none."""
@@ -309,7 +347,7 @@ def parent_titles(votes):
 
 
 def score_vote(v, ctx):
-    rubric, compiled, stances, overrides, primary_id, parents = ctx
+    rubric, compiled, stances, overrides, primary_id, parents, explainers = ctx
     congress, bill, q = v.get("congress", ""), v.get("bill", ""), v.get("question", "")
     pol = polarity(q)
     amendment = is_amendment_vote(q)
@@ -415,12 +453,40 @@ def score_vote(v, ctx):
         "title_flag": flag,
         "measure_summary": (measure or {}).get("summary", ""),
         "measure_sources": (measure or {}).get("sources", []),
+        **explanation(v, measure, explainers),
+        "vote_meaning": vote_meaning(v),
         "bill_url": bill_url(congress, bill),
     })
     if ov.get("note"):
         v["risk_note"] = ov["note"]
     elif "risk_note" in v:
         del v["risk_note"]
+
+
+def explanation(v, measure, explainers):
+    """Plain-language 'what it does' and 'why it was brought' for this roll
+    call, from config/explainers.json: a per-vote entry (amendments, motions)
+    wins over the measure entry. Rules explain the bills they bring up."""
+    congress, bill = v.get("congress", ""), v.get("bill", "")
+    by_vote = explainers.get("votes", {}).get(f"{v['year']}-{v['roll']}")
+    by_measure = None
+    if not is_amendment_vote(v.get("question", "")):
+        if is_rule(v):
+            refs = referenced_bills(v.get("subject"))
+            found = [explainers["measures"][f"{congress}:{b}"] for b in refs
+                     if f"{congress}:{b}" in explainers.get("measures", {})]
+            by_measure = found[0] if len(found) == 1 and len(refs) == 1 else None
+        else:
+            by_measure = explainers.get("measures", {}).get(f"{congress}:{bill}")
+    e = by_vote or by_measure or {}
+    sources = list(e.get("sources", []))
+    if by_vote and by_measure:
+        sources += [s for s in by_measure.get("sources", []) if s not in sources]
+    return {
+        "explain_what": e.get("what", ""),
+        "explain_intent": e.get("intent", "") or (by_measure or {}).get("intent", ""),
+        "explain_sources": sources,
+    }
 
 
 def summarize(votes):
@@ -456,11 +522,16 @@ def main():
         stances = json.load(f).get("measures", {})
     with open(CONFIG_DIR / "risk_overrides.json") as f:
         overrides = json.load(f).get("votes", {})
+    explainers_path = CONFIG_DIR / "explainers.json"
+    explainers = {}
+    if explainers_path.exists():
+        with open(explainers_path) as f:
+            explainers = json.load(f)
     with open(CONFIG_DIR / "benchmarks.json") as f:
         bench = json.load(f)
     primary_id = bench["primary"]["id"]
     ctx = (rubric, compile_rubric(rubric), stances, overrides, primary_id,
-           parent_titles(payload["votes"]))
+           parent_titles(payload["votes"]), explainers)
 
     for v in payload["votes"]:
         score_vote(v, ctx)

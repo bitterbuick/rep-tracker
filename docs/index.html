@@ -180,7 +180,10 @@ details.tablev th { color: var(--text-secondary); font-weight: 600; }
 .count-note { font-size: 0.78rem; color: var(--text-muted); margin: 2px 0 4px; }
 .dl { font-size: 0.78rem; }
 .dl a { color: var(--series-dem); }
-.vote-item .what { color: var(--text-secondary); font-size: 0.8rem; margin-top: 4px; padding-left: 9px; border-left: 2px solid var(--grid); }
+.vote-item .what { color: var(--text-secondary); font-size: 0.8rem; margin-top: 4px; padding-left: 9px; border-left: 2px solid var(--grid); display: flex; flex-direction: column; gap: 3px; }
+.vote-item .what b { color: var(--text-primary); font-weight: 600; }
+.vote-item .what .srcs { font-size: 0.74rem; color: var(--text-muted); }
+.vote-item .what .srcs a { color: var(--series-dem); }
 .vote-item .amend { color: var(--text-muted); font-size: 0.76rem; margin-top: 1px; font-style: italic; }
 .vote-item .aligned { color: var(--delta-good); font-weight: 600; font-size: 0.74rem; }
 .vote-item .misaligned { color: var(--status-critical); font-weight: 600; font-size: 0.74rem; }
@@ -997,8 +1000,33 @@ function voteItem(v) {
   if (v.amendment_author) {
     const a = document.createElement("div"); a.className = "amend"; a.textContent = "Amendment: " + v.amendment_author; item.appendChild(a);
   }
-  if (v.measure_summary) {
-    const w = document.createElement("div"); w.className = "what"; w.textContent = "What it does: " + v.measure_summary; item.appendChild(w);
+  const whatText = v.explain_what || v.measure_summary;
+  if (whatText || v.explain_intent || v.vote_meaning) {
+    const w = document.createElement("div"); w.className = "what";
+    const line = (label, text) => {
+      if (!text) return;
+      const d = document.createElement("div");
+      const b = document.createElement("b"); b.textContent = label + " ";
+      d.appendChild(b); d.appendChild(document.createTextNode(text));
+      w.appendChild(d);
+    };
+    line("What it does:", whatText);
+    line("Why it came up:", v.explain_intent);
+    line("This vote:", v.vote_meaning);
+    const srcs = [...new Set([].concat(v.explain_sources || [], v.measure_sources || []))];
+    if (srcs.length) {
+      const d = document.createElement("div"); d.className = "srcs";
+      d.appendChild(document.createTextNode("Sources: "));
+      srcs.forEach((u, i) => {
+        let host = u;
+        try { host = new URL(u).hostname.replace(/^www\./, ""); } catch (e) { /* keep raw */ }
+        const a = document.createElement("a"); a.href = u; a.rel = "noopener"; a.target = "_blank"; a.textContent = host;
+        if (i) d.appendChild(document.createTextNode(" · "));
+        d.appendChild(a);
+      });
+      w.appendChild(d);
+    }
+    item.appendChild(w);
   }
   const badges = document.createElement("div"); badges.className = "badges";
   const pill = document.createElement("span");

@@ -18,6 +18,7 @@ mobile-first interactive dashboard on GitHub Pages.
 | `config/benchmarks.json` | Benchmark members whose votes are recorded on every roll call (the liberal benchmark + progressive bloc) |
 | `config/bill_stances.json` | Curated reading of measures whose titles hide their substance (domain, stakes, position, plain-language summary, sources) |
 | `config/risk_rubric.json` | Editable keyword rubric → policy domain and stakes |
+| `config/explainers.json` | Plain-language explanations (what a measure or amendment does, why it came up, how the vote split), each with sources |
 | `config/risk_overrides.json` | Hand-curated per-vote overrides |
 | `data/salinas_votes.csv` | Flat export — roll, date, bill, subject, her vote, party breakdown, pass/fail |
 | `data/salinas_votes.json` | Same data plus metadata |
@@ -149,6 +150,24 @@ flag suspicious bulk gun purchases. The scorer surfaces these cases in two ways:
   passage votes whose short title uses branding words (*freedom, protect, save,
   reliable, affordable…*) and which the benchmark voted against. It is a prompt to read
   the text, not a finding.
+
+### Plain-language explanations
+
+Each vote on the dashboard can carry three plain-language lines:
+
+- **What it does**: from `config/explainers.json`, or the curated summary in
+  `bill_stances.json`.
+- **Why it came up**: who brought it and why, and how the vote split. Motives are
+  stated only when a cited source supports them; vote splits come from the recorded
+  tally.
+- **This vote**: generated automatically from the question type. For example, "Motion
+  to table: Yea kills the measure without an up-or-down vote" or "Motion to recommit:
+  Yea opposes the bill as written".
+
+Explanations are keyed by measure (`<congress>:<bill>`) or, for amendments and
+motions, by roll call (`<year>-<roll>`). Every vote where she broke from the benchmark
+has a "what it does" line. Amendment purposes come from congress.gov's official
+amendment descriptions.
 
 ### Caveats
 
