@@ -15,9 +15,10 @@ mobile-first interactive dashboard on GitHub Pages.
 |---|---|
 | `scripts/fetch_votes.py` | Incremental fetcher/parser (stdlib only, no deps) |
 | `scripts/score_risk.py` | Progressive-alignment scorer (5×5 risk matrix, see below) |
-| `config/benchmarks.json` | Benchmark members whose votes are recorded on every roll call (AOC + progressive bloc) |
+| `config/benchmarks.json` | Benchmark members whose votes are recorded on every roll call (the liberal benchmark + progressive bloc) |
 | `config/bill_stances.json` | Curated reading of measures whose titles hide their substance (domain, stakes, position, plain-language summary, sources) |
 | `config/risk_rubric.json` | Editable keyword rubric → policy domain and stakes |
+| `config/explainers.json` | Plain-language explanations (what a measure or amendment does, why it came up, how the vote split), each with sources |
 | `config/risk_overrides.json` | Hand-curated per-vote overrides |
 | `data/salinas_votes.csv` | Flat export — roll, date, bill, subject, her vote, party breakdown, pass/fail |
 | `data/salinas_votes.json` | Same data plus metadata |
@@ -28,7 +29,7 @@ mobile-first interactive dashboard on GitHub Pages.
 ## CSV columns
 
 `year, roll, date, time, congress, session, bill, question, subject, amendment_author,
-vote_type, salinas_vote, aoc_vote, bloc_yea, bloc_nay, dem_yea, dem_nay, dem_present,
+vote_type, salinas_vote, benchmark_vote, bloc_yea, bloc_nay, dem_yea, dem_nay, dem_present,
 dem_nv, rep_yea, rep_nay, rep_present, rep_nv, ind_yea, ind_nay, ind_present, ind_nv,
 total_yea, total_nay, total_present, total_nv, party_breakdown, result, passed`
 
@@ -40,7 +41,7 @@ Notes on the raw values:
 - Speaker elections record the candidate's surname (e.g. `Jeffries`) as the vote.
 - `party_breakdown` is a compact `D yea-nay; R yea-nay; I yea-nay` summary; the
   per-party integer columns carry the full detail.
-- `aoc_vote` is Rep. Ocasio-Cortez's recorded vote; `bloc_yea`/`bloc_nay` count the
+- `benchmark_vote` is the liberal benchmark's recorded vote; `bloc_yea`/`bloc_nay` count the
   other benchmark members' votes. The JSON carries every benchmark member's vote under
   `benchmark_votes`. Editing `config/benchmarks.json` triggers an automatic backfill
   on the next fetch.
@@ -52,7 +53,7 @@ Notes on the raw values:
 Interactive, mobile-optimized, Tableau-style: every chart, stat, and list re-renders
 against the same filter slice (year, her vote, party alignment, free-text search).
 
-- KPI tiles: roll calls, participation, party unity, breaks with party; AOC agreement,
+- KPI tiles: roll calls, participation, party unity, breaks with party; benchmark agreement,
   stakes-weighted progressive alignment, breaks from the benchmark
 - Progressive-alignment risk matrix and a by-domain divergence chart (tap to filter)
 - Highest-risk breaks, ranked by stakes × consequence
@@ -89,10 +90,11 @@ manually from the Actions tab.
 ## Progressive-alignment risk matrix
 
 The matrix asks one question: **when Salinas breaks from the progressive position,
-how much does it matter?** It is openly normative. The benchmark is
-**Rep. Alexandria Ocasio-Cortez's recorded vote** on the same roll call, with a
-progressive bloc (Omar, Tlaib, Pressley, Lee, Ramirez, Casar, Jayapal) as fallback
-when AOC did not vote. **Zohran Mamdani** casts no House votes, so his platform (rent
+how much does it matter?** It is openly normative. The benchmark is the
+**liberal benchmark's recorded vote** on the same roll call (a reference House member
+set in `config/benchmarks.json`; the dashboard and published data do not name the
+member), with a seven-member progressive bloc as fallback when the benchmark did not
+vote. **Zohran Mamdani** casts no House votes, so his platform (rent
 freeze, fare-free buses, $30 minimum wage, universal child care, taxing millionaires
 and corporations, refusing ICE cooperation, criticism of the Gaza war) shapes the policy
 domains and their stakes instead.
@@ -113,7 +115,7 @@ domains and their stakes instead.
    - a per-vote override;
    - the curated stance (a bundled rule inherits it only when every bill it brings
      up is curated the same way);
-   - AOC's vote;
+   - the liberal benchmark's vote;
    - a two-thirds bloc majority.
 4. **Alignment:** Aligned, Misaligned, Abstained (Present / Not Voting), or No stance
    (Speaker elections, quorum calls, adjournment).
@@ -144,15 +146,33 @@ flag suspicious bulk gun purchases. The scorer surfaces these cases in two ways:
 - `misleading_title` / `title_flag` come from the curated reading. A flag such as
   "Title reads as Civil liberties…; substance is Gun violence prevention" is shown
   wherever the keyword reading of the title disagrees with the curated substance.
-- An automatic hint, "Pro-sounding title the progressive benchmark opposed", fires on
+- An automatic hint, "Pro-sounding title the liberal benchmark opposed", fires on
   passage votes whose short title uses branding words (*freedom, protect, save,
   reliable, affordable…*) and which the benchmark voted against. It is a prompt to read
   the text, not a finding.
 
+### Plain-language explanations
+
+Each vote on the dashboard can carry three plain-language lines:
+
+- **What it does**: from `config/explainers.json`, or the curated summary in
+  `bill_stances.json`.
+- **Why it came up**: who brought it and why, and how the vote split. Motives are
+  stated only when a cited source supports them; vote splits come from the recorded
+  tally.
+- **This vote**: generated automatically from the question type. For example, "Motion
+  to table: Yea kills the measure without an up-or-down vote" or "Motion to recommit:
+  Yea opposes the bill as written".
+
+Explanations are keyed by measure (`<congress>:<bill>`) or, for amendments and
+motions, by roll call (`<year>-<roll>`). Every vote where she broke from the benchmark
+has both a "what it does" and a "why it came up" line. Amendment purposes come from congress.gov's official
+amendment descriptions.
+
 ### Caveats
 
-1. AOC is a benchmark, not an oracle. She is sometimes criticized from her left, and
-   she occasionally votes for procedural or coalition reasons. The `left_split` field
+1. The liberal benchmark is a reference, not an oracle. Its votes are sometimes
+   criticized from the left, and occasionally cast for procedural or coalition reasons. The `left_split` field
    marks votes where the bloc itself divided.
 2. Amendment votes (about a third of the record) carry no description in the Clerk
    feed, so their direction rests entirely on the benchmark votes.

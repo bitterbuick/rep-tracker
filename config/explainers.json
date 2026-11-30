@@ -1,0 +1,1004 @@
+{
+  "description": "Plain-language explanations shown on the dashboard. 'measures' are keyed '<congress>:<bill>' and apply to every roll call on the measure (and to a rule that brings up only that measure); 'votes' are keyed '<year>-<roll>' for amendment votes and motions, and win over the measure entry. Fields: what (what it does, in plain terms), intent (who brought it and why, and how the vote split, from the sources and the recorded tally), sources. Statements about motives are attributed; unsourced characterizations are left out.",
+  "measures": {
+    "118:H.Res. 1209": {
+      "what": "Rep. Marjorie Taylor Greene's resolution to remove Republican Mike Johnson as Speaker of the House (a 'motion to vacate').",
+      "intent": "Greene moved to oust Johnson after he passed Ukraine aid and spending deals with Democratic votes. Democratic leaders backed tabling (killing) it to keep the House functioning, and it was tabled 359-43. Thirty-two Democrats, including the progressive bloc, and 11 Republicans voted against tabling; seven Democrats voted present.",
+      "sources": [
+        "https://rollcall.com/2024/05/08/greenes-ouster-attempt-of-johnson-is-tabled/",
+        "https://www.politico.com/live-updates/2024/05/08/congress/breaking-down-defeat-of-johnson-ouster-effort-greene-00156909"
+      ]
+    },
+    "119:H.Res. 537": {
+      "what": "Rep. Al Green's article of impeachment against President Trump over the U.S. military strikes on Iran's nuclear sites, ordered without congressional authorization.",
+      "intent": "Green forced a vote using a privileged resolution. Republicans moved to table (kill) it; 128 Democrats joined all Republicans, and the motion passed 344-79. The 79 Democrats voting to keep it alive included the progressive bloc.",
+      "sources": [
+        "https://apnews.com/article/trump-impeachment-al-green-684036326d3f80d6c7cdc167f2d508c3",
+        "https://www.politico.com/live-updates/2025/06/24/congress/most-democrats-vote-to-kill-impeachment-measure-00421254"
+      ]
+    },
+    "118:H.R. 22": {
+      "what": "Bars the Energy Department from selling oil from the Strategic Petroleum Reserve to entities owned, controlled or influenced by the Chinese Communist Party.",
+      "intent": "One of the first bills of the new Republican majority, framed as a China-security measure. Energy and Commerce ranking Democrat Frank Pallone led opposition on the floor. It passed 331-97, with Democrats split 113-97.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/22",
+        "https://democrats-energycommerce.house.gov/newsroom/press-releases/pallone-floor-remarks-on-strategic-petroleum-reserve-china-bill"
+      ]
+    },
+    "118:H.R. 3099": {
+      "what": "Creates a State Department Special Envoy for the Abraham Accords, the normalization agreements between Israel and several Arab states.",
+      "intent": "Bipartisan bill to expand Israel's diplomatic normalization in the region; passed 413-13 under suspension. Eleven of the 13 no votes were Democrats, including most of the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/3099"
+      ]
+    },
+    "118:H.R. 6544": {
+      "what": "Package of nuclear-energy bills directing the Nuclear Regulatory Commission to license advanced reactors faster, and cutting some licensing fees for advanced-reactor applicants.",
+      "intent": "Bipartisan, industry-backed effort to expand nuclear power; passed 365-36 under suspension, with all 36 no votes from Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6544",
+        "https://clearpathaction.org/atomic-energy-advancement-act-h-r-6544/"
+      ]
+    },
+    "118:H.R. 7073": {
+      "what": "Creates Energy Department research programs on pipeline technology, including pipelines for hydrogen and captured carbon dioxide, coordinated with the federal pipeline-safety regulator (PHMSA) and NIST.",
+      "intent": "House Science Committee bill backed by energy-industry groups; passed 373-41 under suspension, with both parties split (Democrats 186-21).",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/7073",
+        "https://science.house.gov/2024/1/the-next-generation-pipelines-research-and-development-act"
+      ]
+    },
+    "119:H.R. 993": {
+      "what": "Requires Customs and Border Protection and DHS's science directorate to plan for deploying emerging technologies, such as AI and autonomous systems, in border-security operations.",
+      "intent": "Bipartisan border-technology bill passed 406-9 under suspension; the few no votes came mainly from the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/993"
+      ]
+    },
+    "119:H.R. 1346": {
+      "what": "Permanently allows year-round sales of E15 gasoline (15% ethanol) nationwide by changing a Clean Air Act summer rule, and changes the Renewable Fuel Standard's small-refinery exemption program.",
+      "intent": "Farm-state and ethanol-industry priority. Passed 218-203 with both parties split (Democrats 95-113, Republicans 122-90).",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1346",
+        "https://fischbach.house.gov/2026/5/permanent-year-round-e15-legislation-passes-u-s-house"
+      ]
+    },
+    "118:H.Res. 11": {
+      "what": "Creates a House select committee to investigate economic, technological and security competition with China and propose policy on it.",
+      "intent": "An early priority of the new Republican majority. Passed 365-65, with Democrats split 146-65; the liberal benchmark and most of the progressive bloc voted no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-resolution/11",
+        "https://clerk.house.gov/Votes/202326"
+      ]
+    },
+    "118:H.R. 347": {
+      "what": "Requires the White House budget office and economic advisers to estimate the inflation impact of any executive order with more than $1 billion a year in budgetary effect.",
+      "intent": "Republican response to Biden-era inflation, aimed at the president's executive orders. CBO expected about one order a year would need the analysis. Passed 272-148; Democrats voted 59-144 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/347",
+        "https://www.cbo.gov/publication/58966"
+      ]
+    },
+    "118:H.Con.Res. 21": {
+      "what": "Rep. Matt Gaetz's War Powers resolution directing the president to withdraw U.S. troops from Syria.",
+      "intent": "Used the War Powers Resolution to force a vote on a deployment Congress never authorized. Failed 103-321; the 56 Democrats voting yes included the progressive bloc, alongside 47 Republicans.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-concurrent-resolution/21",
+        "https://clerk.house.gov/Votes/2023136"
+      ]
+    },
+    "118:H.Con.Res. 30": {
+      "what": "Rep. Matt Gaetz's War Powers resolution directing the president to withdraw all U.S. troops from Somalia, except those guarding the U.S. embassy.",
+      "intent": "Forced a vote on an open-ended counterterrorism deployment Congress never specifically authorized. Failed 102-321; 50 Democrats, including the progressive bloc, and 52 Republicans voted yes.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-concurrent-resolution/30"
+      ]
+    },
+    "118:H.Con.Res. 40": {
+      "what": "Non-binding resolution praising local police and condemning calls to defund or abolish police departments.",
+      "intent": "Republican Police Week messaging aimed at the 'defund the police' movement. Passed 301-119, with Democrats split 87-117 and the progressive bloc voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-concurrent-resolution/40"
+      ]
+    },
+    "118:H.R. 2797": {
+      "what": "Lets people qualify as 'accredited investors', who may buy risky private securities that are not registered with the SEC, by passing a certification exam instead of meeting the income or wealth thresholds.",
+      "intent": "Bipartisan bill pitched as opening private investing to more people. Passed 383-18 under suspension; every no vote was a Democrat, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/2797",
+        "https://www.govinfo.gov/content/pkg/CRPT-118hrpt77/html/CRPT-118hrpt77.htm"
+      ]
+    },
+    "118:H.R. 2793": {
+      "what": "Lets any company planning an IPO, not just smaller 'emerging growth' companies, sound out investors in advance ('test the waters') and file its registration statement with the SEC confidentially.",
+      "intent": "Sponsored by Rep. Ann Wagner (R-Mo.) and supported by Financial Services ranking Democrat Maxine Waters as part of a bipartisan package. Passed 384-13; all 13 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/2793/text",
+        "https://democrats-financialservices.house.gov/news/documentsingle.aspx?DocumentID=410526"
+      ]
+    },
+    "118:H.R. 1159": {
+      "what": "Requires the State Department to periodically review its guidelines for how U.S. officials interact with Taiwan, and report updates to Congress.",
+      "intent": "Sponsored by Rep. Ann Wagner as part of a push for closer official ties with Taiwan. Passed 404-7; five of the seven no votes came from the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/1159"
+      ]
+    },
+    "118:H.Res. 311": {
+      "what": "Non-binding resolution encouraging expansion of the Abraham Accords and urging more countries to normalize relations with Israel.",
+      "intent": "Broad bipartisan support (401-19); 18 of the 19 no votes were Democrats, including most of the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-resolution/311"
+      ]
+    },
+    "118:H.R. 3746": {
+      "what": "The 2023 Biden-McCarthy debt-ceiling deal. It suspended the debt limit into 2025 in exchange for caps on discretionary spending, stricter SNAP work requirements for adults up to age 54, faster energy permitting, approval of the Mountain Valley Pipeline, and clawing back unspent COVID funds.",
+      "intent": "Negotiated to avert a federal default. Passed 314-117: 46 Democrats, mostly progressives including the liberal benchmark, voted no, alongside 71 Republicans. A Senate amendment to strip the pipeline approval failed 30-69.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/3746/text/enr",
+        "https://www.congress.gov/bill/118th-congress/house-bill/3746/all-info"
+      ]
+    },
+    "118:H.R. 2670": {
+      "what": "The annual defense policy bill (NDAA) for fiscal 2024, authorizing about $886 billion for national security.",
+      "intent": "The House version carried Republican riders on the Pentagon's abortion-travel policy, gender-affirming care and diversity programs; the final compromise dropped them. The final bill also extended FISA Section 702 warrantless surveillance into April 2024. It passed the House 310-118 in December 2023, with 45 Democrats, including the progressive bloc, voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/2670",
+        "https://www.cbsnews.com/news/senate-passes-defense-policy-bill/",
+        "https://www.wsj.com/politics/policy/ndaa-defense-bill-fisa-passes-house-b6206424"
+      ]
+    },
+    "118:H.Con.Res. 57": {
+      "what": "Non-binding resolution declaring that 'the State of Israel is not a racist or apartheid state', rejecting antisemitism and xenophobia, and affirming U.S. support for Israel.",
+      "intent": "Brought by Republicans after Progressive Caucus chair Pramila Jayapal called Israel a 'racist state' (she later walked the remark back), on the eve of Israeli President Herzog's address to Congress. Passed 412-9; all nine no votes were Democrats, five of them from the progressive bloc.",
+      "sources": [
+        "https://www.govinfo.gov/content/pkg/BILLS-118hconres57eh/pdf/BILLS-118hconres57eh.pdf"
+      ]
+    },
+    "118:H.R. 3935": {
+      "what": "Five-year reauthorization of the Federal Aviation Administration: funding for airports and air-traffic control, pilot and safety rules, and passenger protections.",
+      "intent": "Must-pass aviation bill. Passed 351-69 with both parties split (Democrats 164-38, Republicans 187-31); the liberal benchmark and most of the progressive bloc voted no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/3935/summary/07",
+        "https://democraticwhip.house.gov/floor-resources/amendment-tracker/hr-3935-securing-growth-and-robust-leadership-american-aviation"
+      ]
+    },
+    "118:H.R. 3152": {
+      "what": "Imposes sanctions on any country, person or company involved in acquiring, developing, transferring or deploying Iranian missiles and related technology.",
+      "intent": "Part of a series of Iran sanctions bills. Passed 403-8 under suspension; half of the no votes came from the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/index.php/bill/118th-congress/house-bill/3152/text"
+      ]
+    },
+    "118:H.Res. 771": {
+      "what": "Non-binding resolution declaring that the House stands with Israel as it defends itself after Hamas's October 7 attack, and condemning Hamas and its backer Iran.",
+      "intent": "The first measure the House took up under newly elected Speaker Mike Johnson. Passed 412-10; the no and present votes came mostly from progressive Democrats.",
+      "sources": [
+        "https://www.congress.gov/congressional-record/volume-169/issue-176/house-section/article/H5053-10",
+        "https://www.dallasnews.com/news/politics/2023/10/30/van-duyne-calls-three-texas-democrats-extremists-for-shunning-pro-israel-resolution/"
+      ]
+    },
+    "118:H.Res. 798": {
+      "what": "Non-binding resolution condemning support for Hamas, Hezbollah and other terrorist groups on college campuses as creating a hostile environment for Jewish students, and condemning campus antisemitism.",
+      "intent": "Part of the House response to campus protests over the Gaza war. Passed 396-23; 22 of the 23 no votes were Democrats, including most of the progressive bloc.",
+      "sources": [
+        "https://www.govinfo.gov/content/pkg/BILLS-118hres798eh/html/BILLS-118hres798eh.htm",
+        "https://clerk.house.gov/Votes/2023578"
+      ]
+    },
+    "118:H.R. 3774": {
+      "what": "Stop Harboring Iranian Petroleum (SHIP) Act: requires sanctions on foreign ports and refineries that knowingly take in or refine Iranian oil, and on the ships and people that carry it.",
+      "intent": "Aimed at cutting Iran's oil revenue after the October 7 attack. Passed 342-69; Democrats split 133-68, with the progressive bloc voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/3774",
+        "https://www.kennedy.senate.gov/2023/11/02/2023-11-kennedy-joins-bill-to-sanction-iranian-oil-purchases/"
+      ]
+    },
+    "118:H.R. 5921": {
+      "what": "Prohibits certain exports, imports and financing involving Iran.",
+      "intent": "One of the Iran bills the House passed in the week after Iran's April 13, 2024 missile and drone attack on Israel. Passed 294-105 under suspension; Democrats split 88-104, with the progressive bloc voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/5921",
+        "https://www.majorityleader.gov/news/documentsingle.aspx?DocumentID=2120"
+      ]
+    },
+    "118:H.R. 5923": {
+      "what": "Sanctions Chinese financial institutions and companies involved in buying Iranian oil.",
+      "intent": "Part of the April 2024 Iran package after Iran's attack on Israel. Passed 383-11; most of the no votes came from the progressive bloc.",
+      "sources": [
+        "https://www.cbo.gov/publication/60203",
+        "https://valadao.house.gov/news/documentsingle.aspx?DocumentID=1151"
+      ]
+    },
+    "118:H.R. 6015": {
+      "what": "Requires the president to write rules stopping Iran from abusing exemptions to financial sanctions, such as stronger know-your-customer and record-keeping requirements for banks.",
+      "intent": "Part of the April 2024 Iran package. Passed 408-13; 12 of the 13 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/congressional-report/118th-congress/house-report/460"
+      ]
+    },
+    "118:H.R. 6603": {
+      "what": "Tightens U.S. export controls to keep foreign-made goods built with U.S. technology from reaching Iran's weapons programs.",
+      "intent": "Part of the April 2024 Iran package. Passed 406-19; 18 of the 19 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6603/all-actions",
+        "https://www.congress.gov/on-house-floor/2024/04/16"
+      ]
+    },
+    "118:H.R. 5826": {
+      "what": "Lets the president deny entry to United Nations representatives who are under U.S. terrorism or weapons-proliferation sanctions, aimed at Iranian officials.",
+      "intent": "Part of the April 2024 Iran package. Passed 391-34; 33 of the 34 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/index.php/bill/118th-congress/house-bill/5826"
+      ]
+    },
+    "118:H.R. 3033": {
+      "what": "Makes the Iran Sanctions Act of 1996 permanent by removing its expiration date, so sanctions on Iran's energy sector and weapons programs never lapse.",
+      "intent": "Part of the April 2024 Iran package. Passed 407-16; 15 of the 16 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/3033"
+      ]
+    },
+    "118:H.R. 4691": {
+      "what": "Restricts the president's power to lift sanctions on Iran on his own, giving Congress a chance to review and block sanctions relief.",
+      "intent": "Republican-led response to Biden administration diplomacy with Iran, passed in the week after Iran's attack on Israel. Passed 278-141; Democrats split 66-140.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/4691",
+        "https://www.congress.gov/on-house-floor/2024/04/17"
+      ]
+    },
+    "118:H.R. 5947": {
+      "what": "Rescinds existing waivers and licenses that had eased sanctions on Iran.",
+      "intent": "Aimed at the Biden administration's use of sanctions waivers for Iran. Passed 259-160; Democrats voted 47-159 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/5947",
+        "https://www.congress.gov/on-house-floor/2024/04/17"
+      ]
+    },
+    "118:H.R. 6323": {
+      "what": "Limits the president's ability to waive sanctions on Iran's financial sector.",
+      "intent": "Part of the April 2024 Iran package. Passed 271-147; Democrats voted 59-146 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6323/titles"
+      ]
+    },
+    "118:H.R. 6046": {
+      "what": "Requires the State Department to designate Yemen's Houthi movement (Ansarallah) as a Foreign Terrorist Organization.",
+      "intent": "Response to Houthi attacks on Red Sea shipping. Passed 285-135; Democrats voted 72-134 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6046",
+        "https://www.congress.gov/committee-report/118th-congress/house-report/404/1"
+      ]
+    },
+    "118:H.R. 5961": {
+      "what": "Sanctions any bank that helps move the roughly $6 billion in Iranian funds that the Biden administration let be transferred to accounts in Qatar to free five detained Americans.",
+      "intent": "Republican response to the 2023 hostage deal. Foreign Affairs Democrats wrote in dissent that President Biden 'did the right thing' in bringing the Americans home. Passed 307-119; Democrats split 90-118.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/5961",
+        "https://www.govinfo.gov/content/pkg/CRPT-118hrpt270/html/CRPT-118hrpt270-pt1.htm",
+        "https://www.cbo.gov/publication/59742"
+      ]
+    },
+    "118:H.R. 7024": {
+      "what": "Bipartisan tax deal: expands the Child Tax Credit for low-income families and restores several business tax breaks, plus a housing tax-credit boost.",
+      "intent": "Negotiated by Ways and Means Chair Jason Smith and Senate Finance Chair Ron Wyden. Passed 357-70; most Democrats, including most of the progressive bloc, voted yes, while the liberal benchmark was among 23 Democrats voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/7024",
+        "https://www.cbsnews.com/news/house-vote-tax-bill-child-tax-credit-business/",
+        "https://alaskabeacon.com/2024/01/31/child-tax-credit-expanded-business-tax-breaks-get-new-life-in-bill-passed-by-u-s-house/"
+      ]
+    },
+    "118:H.Res. 927": {
+      "what": "Non-binding resolution condemning antisemitism on college campuses and the congressional testimony of the presidents of Penn, Harvard and MIT.",
+      "intent": "Sponsored by Rep. Elise Stefanik after the presidents' December 2023 hearing answers on calls for genocide against Jews. Passed 303-126, but most Democrats (125) voted no; Democrats split 84-125.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-resolution/927/text"
+      ]
+    },
+    "118:H.R. 5585": {
+      "what": "Creates a federal crime of fleeing Border Patrol or other federal officers in a vehicle near the border, with a mandatory minimum prison term when someone is killed or seriously injured.",
+      "intent": "Named for a Border Patrol agent killed during a vehicle pursuit. Immigrant-rights groups such as the Immigrant Legal Resource Center urged a no vote. Passed 271-154; Democrats voted 56-154 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/5585",
+        "https://www.ilrc.org/resources/immigrant-legal-resource-center-ilrc-vote-recommendation-hr-35-agent-raul-gonzalez"
+      ]
+    },
+    "119:H.R. 35": {
+      "what": "Creates a federal crime of fleeing Border Patrol or other federal officers in a vehicle near the border, with a mandatory minimum prison term when someone is killed or seriously injured.",
+      "intent": "Reintroduced version of the 2024 bill named for a Border Patrol agent killed in a pursuit. The Immigrant Legal Resource Center urged a no vote. Passed 264-155; Democrats voted 50-155 against.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/senate-bill/512",
+        "https://www.ilrc.org/resources/immigrant-legal-resource-center-ilrc-vote-recommendation-hr-35-agent-raul-gonzalez"
+      ]
+    },
+    "118:H.R. 4531": {
+      "what": "Reauthorizes federal opioid and substance-use treatment, prevention and recovery programs through 2028.",
+      "intent": "Bipartisan reauthorization of the 2018 SUPPORT Act. Passed 386-37 with no votes from both parties, including most of the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/4531",
+        "https://clerk.house.gov/Votes/2023715"
+      ]
+    },
+    "118:H.R. 1147": {
+      "what": "Allows schools in the federal lunch program to serve whole and 2% milk again, reversing a nutrition-standard limit.",
+      "intent": "Dairy-state priority. Passed 330-99; Democrats split 112-98, with the progressive bloc voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/1147"
+      ]
+    },
+    "118:S. 546": {
+      "what": "Lets police departments use federal COPS hiring grants for recruitment activities, expanding what the program pays for.",
+      "intent": "Bipartisan Senate bill taken up during Police Week. Passed 370-18 under suspension; five of the six Democratic no votes came from the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/senate-bill/546/text"
+      ]
+    },
+    "118:H.R. 7581": {
+      "what": "Directs the Justice Department to evaluate and improve how it collects and reports data on officers killed and assaulted (the FBI's LEOKA program) and on officer wellness.",
+      "intent": "Backed by the Fraternal Order of Police and passed during Police Week. Passed 356-55; all 55 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/7581",
+        "https://fop.net/letter/h-r-2240-the-improving-law-enforcement-officer-safety-and-wellness-through-data-act/"
+      ]
+    },
+    "119:H.R. 2240": {
+      "what": "Directs the Justice Department to evaluate and improve how it collects and reports data on officers killed and assaulted (the FBI's LEOKA program) and on officer wellness.",
+      "intent": "Reintroduced Police Week bill backed by the Fraternal Order of Police. Passed 403-11; the no votes were all Democrats, most from the progressive bloc.",
+      "sources": [
+        "https://timmoore.house.gov/media/press-releases/congressman-tim-moore-introduces-bipartisan-improving-law-enforcement-officer",
+        "https://fop.net/letter/h-r-2240-the-improving-law-enforcement-officer-safety-and-wellness-through-data-act/"
+      ]
+    },
+    "118:H.R. 6572": {
+      "what": "Requires the Commerce Department to support U.S. leadership in blockchain technology by promoting its development and use and advising on policy.",
+      "intent": "Crypto-industry-backed bipartisan bill. Passed 334-79 with both parties split (Democrats 158-44); the progressive bloc voted no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6572",
+        "https://www.cbo.gov/publication/60655"
+      ]
+    },
+    "118:H.R. 8146": {
+      "what": "Requires the Justice Department to report on how the Biden administration's border policies affected state and local law enforcement.",
+      "intent": "Republican Police Week bill framing border policy as a policing problem. Passed 254-157; Democrats voted 45-157 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/8146",
+        "https://rules.house.gov/bill/118/hr-8146"
+      ]
+    },
+    "118:H.Res. 1213": {
+      "what": "Non-binding Police Week resolution condemning violence against law enforcement officers.",
+      "intent": "Passed 337-61; Democrats split 134-61, and the progressive bloc voted no.",
+      "sources": [
+        "https://www.govinfo.gov/content/pkg/CREC-2024-05-17/html/CREC-2024-05-17-pt1-PgH3334-5.htm"
+      ]
+    },
+    "118:H.R. 2789": {
+      "what": "Requires the State Department to develop a strategy and report to Congress on U.S. cooperation with other countries of the Americas.",
+      "intent": "Passed 368-19 under suspension. The liberal benchmark did not vote, so the progressive bloc's 5-2 opposition set the benchmark position.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/2789",
+        "https://www.cbo.gov/publication/59122"
+      ]
+    },
+    "118:H.R. 9456": {
+      "what": "Amends the Defense Production Act to tighten federal review of foreign investment in U.S. agriculture, including farmland purchases by buyers from adversary countries.",
+      "intent": "Part of a September 2024 series of China-related bills. Passed 269-149; Democrats voted 55-148 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/9456/text/ih"
+      ]
+    },
+    "118:H.R. 3334": {
+      "what": "Sanctioning Tyrannical and Oppressive People within the Chinese Communist Party (STOP CCP) Act: requires sanctions on senior Chinese Communist Party officials.",
+      "intent": "Passed 243-174 in September 2024; Democrats voted 33-172 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/3334"
+      ]
+    },
+    "118:H.R. 1157": {
+      "what": "Authorizes a multi-year State Department fund to counter the Chinese government's influence abroad.",
+      "intent": "Part of a September 2024 series of China-related bills. Passed 351-36 with no votes from both parties (Democrats 179-11, Republicans 172-25); the progressive bloc voted no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/1157"
+      ]
+    },
+    "118:H.R. 8333": {
+      "what": "BIOSECURE Act: bars federal contracts and grants for companies that use equipment or services from Chinese 'biotechnology companies of concern', such as BGI and WuXi AppTec.",
+      "intent": "Part of a September 2024 series of China-related bills. Passed 306-81; Democrats split 111-79.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/8333"
+      ]
+    },
+    "118:H.Res. 1143": {
+      "what": "Non-binding resolution condemning Iran's April 13, 2024 drone and missile attack on Israel.",
+      "intent": "Passed 404-14; 13 of the 14 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-resolution/1143"
+      ]
+    },
+    "118:H.Res. 288": {
+      "what": "Non-binding resolution urging the European Union to designate Iran's Islamic Revolutionary Guard Corps as a terrorist organization.",
+      "intent": "Passed 411-14 during the April 2024 week of Iran measures; 13 of the 14 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-resolution/288"
+      ]
+    },
+    "118:H.Res. 883": {
+      "what": "Non-binding resolution declaring that the slogan 'from the river to the sea, Palestine will be free' is an antisemitic call to eradicate Israel and the Jewish people.",
+      "intent": "The same slogan was cited in Rep. Rashida Tlaib's November 2023 censure. Passed 377-44; 43 of the 44 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-resolution/883"
+      ]
+    },
+    "118:H.R. 4681": {
+      "what": "Sanctions people who make or traffic captagon, an amphetamine-type drug whose trade has helped finance Syria's Assad government.",
+      "intent": "Passed 410-13 under suspension; most no votes were Democrats.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/4681"
+      ]
+    },
+    "118:H.R. 3202": {
+      "what": "Bars U.S. recognition of any Syrian government led by Bashar al-Assad and expands 'Caesar Act' sanctions, including on governments that normalize relations with him.",
+      "intent": "Passed 389-32 under suspension; 28 of the 32 no votes were Democrats.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/3202"
+      ]
+    },
+    "118:H.R. 529": {
+      "what": "Extends U.S. 'customs waters', where Customs and Border Protection may board and inspect ships, from 12 to 24 nautical miles offshore.",
+      "intent": "Passed 402-6; all six no votes were Democrats, four of them from the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/529"
+      ]
+    },
+    "118:H.R. 5349": {
+      "what": "Directs the Victims of Communism Memorial Foundation to develop high-school civics materials on the history and dangers of communism.",
+      "intent": "Passed 327-62 in December 2024; Democrats split 156-34, and the progressive bloc voted no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/5349"
+      ]
+    },
+    "118:H.R. 6276": {
+      "what": "Requires federal agencies to measure office occupancy with sensors and give space back when average use falls below 60%, and to plan consolidation of agency headquarters in the Washington area.",
+      "intent": "Republican bill on federal office use. Passed 217-203, nearly party-line (Democrats 6-201).",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6276"
+      ]
+    },
+    "118:H.R. 8205": {
+      "what": "Lets states and cities use federal Byrne JAG crime grants for public 'safety report' systems that track people released before trial, including on cash bail and bail bonds.",
+      "intent": "Republican bill aimed at bail-reform policies, sponsored by Rep. Scott Fitzgerald (R-Wis.). Passed 255-161; Democrats voted 44-161 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/8205/text/ih"
+      ]
+    },
+    "118:H.R. 1449": {
+      "what": "Requires the Interior Department to hold geothermal lease sales on federal land every year instead of every two, and sets deadlines for acting on geothermal drilling permits.",
+      "intent": "Sponsored by Rep. Russ Fulcher (R-Idaho). Passed 244-171; Democrats voted 31-171 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/1449",
+        "https://fulcher.house.gov/2024/11/19/id-c61147e6-3d72-4d54-8626-c9c61c13a679/"
+      ]
+    },
+    "119:H.R. 36": {
+      "what": "MEGOBARI Act: requires sanctions on people, including Georgian government officials, who undermine Georgia's security, stability or integration with Europe and NATO.",
+      "intent": "Passed 349-42; 34 of the no votes were Republicans and eight were Democrats, five of them from the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/36"
+      ]
+    },
+    "119:H.R. 3394": {
+      "what": "Lets people the SEC deems to have qualifying professional knowledge count as 'accredited investors', who may buy risky private securities, and writes the existing income and wealth tests into law.",
+      "intent": "Sponsored by Financial Services Chair French Hill with bipartisan support. Passed 397-12; all 12 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3394",
+        "https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=409731"
+      ]
+    },
+    "119:H.R. 4216": {
+      "what": "Directs the State and Defense Departments to review the list of weapons and services that may be exported only through government-run Foreign Military Sales, rather than sold directly by manufacturers.",
+      "intent": "Passed 395-20 under suspension; all 20 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4216eh/html/BILLS-119hr4216eh.htm"
+      ]
+    },
+    "119:H.R. 3638": {
+      "what": "Requires a federal assessment and report on the supply chain for electricity generation and transmission equipment.",
+      "intent": "Sponsored by Rep. Bob Latta (R-Ohio). Passed 267-159; Democrats voted 51-159 against.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3638/text",
+        "https://www.govinfo.gov/content/pkg/CRPT-119hrpt304/html/CRPT-119hrpt304.htm"
+      ]
+    },
+    "119:H.R. 3383": {
+      "what": "Bars the SEC from limiting exchange-traded closed-end funds that invest in private investment funds, opening more private-fund exposure to ordinary investors.",
+      "intent": "Backed by the U.S. Chamber of Commerce as boosting capital for startups. Passed 302-123; Democrats split 87-123.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3383",
+        "https://www.uschamber.com/finance/support-for-h-r-3383-the-increasing-investor-opportunities-act-of-2025"
+      ]
+    },
+    "119:H.R. 7006": {
+      "what": "Fiscal 2026 spending for Treasury, the White House, federal courts and other general-government agencies, combined with the State Department and foreign aid.",
+      "intent": "One of the fiscal 2026 spending packages the House passed in January 2026, after the fall 2025 shutdown. Passed 341-79; Democrats split 153-57, and the progressive bloc voted no.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7006/text"
+      ]
+    },
+    "119:H.R. 5764": {
+      "what": "Requires Small Business Development Centers to help small businesses evaluate and use artificial intelligence.",
+      "intent": "Passed 395-14 (Democrats 199-3). The liberal benchmark was one of the three Democratic no votes; most of the progressive bloc voted yes.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5764"
+      ]
+    },
+    "119:H.Res. 1099": {
+      "what": "Non-binding resolution reaffirming that Iran is the world's largest state sponsor of terrorism.",
+      "intent": "Passed 372-53 under suspension; all 53 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-resolution/1099",
+        "https://clerk.house.gov/Votes/202684"
+      ]
+    },
+    "119:H.R. 2853": {
+      "what": "Combating Organized Retail Crime (CORCA) Act: creates federal tools against organized theft of retail goods and cargo for resale in stores and online, including new law-enforcement coordination and federal criminal provisions.",
+      "intent": "Retail-industry priority. Passed 348-60 under suspension; 59 of the 60 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/119/bills/hr2853/BILLS-119hr2853eh.pdf",
+        "https://valadao.house.gov/news/documentsingle.aspx?DocumentID=3777"
+      ]
+    },
+    "119:H.R. 8469": {
+      "what": "Fiscal 2027 spending for military construction and the Department of Veterans Affairs.",
+      "intent": "Passed 400-15 with broad bipartisan support; all 15 no votes were Democrats, including the liberal benchmark and five of the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8469"
+      ]
+    },
+    "119:H.R. 5317": {
+      "what": "Lets community banks hold custodial deposits without those deposits counting as 'brokered deposits', which face stricter regulatory limits.",
+      "intent": "Backed by the Independent Community Bankers of America. Passed 393-16 under suspension; all 16 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.icba.org/web/payments/w/icba-shares-deposit-insurance-priorities-with-lawmakers-ahead-of-house-hearing",
+        "https://www.congress.gov/committee-report/119th-congress/house-report/369/1"
+      ]
+    },
+    "119:H.R. 6955": {
+      "what": "Main Street Capital Access Act: a House Financial Services Committee package of bank-regulation changes, backed by the American Bankers Association.",
+      "intent": "Passed 270-155 with one present; Democrats voted 56-154 against, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6955",
+        "https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=411204"
+      ]
+    },
+    "119:H.R. 6500": {
+      "what": "Extends through 2028 duty-free access to U.S. markets for eligible sub-Saharan African countries under the African Growth and Opportunity Act (AGOA) and the Generalized System of Preferences.",
+      "intent": "Sponsored by Ways and Means Republicans. Passed 370-48 under suspension, with no votes from both parties (Democrats 176-29); the progressive bloc voted no.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6500/summary/07",
+        "https://advocacy.calchamber.com/international/trade/african-growth-and-opportunity-act"
+      ]
+    },
+    "119:H.Res. 1100": {
+      "what": "Rep. Nancy Mace's resolution directing the House Ethics Committee to preserve and publicly release its records on sexual-harassment complaints and related rule violations.",
+      "intent": "The House voted 357-65 to refer it to the Ethics Committee, which effectively set it aside; most Democrats, including the progressive bloc, voted to refer.",
+      "sources": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119hres1100ih/xhtml/BILLS-119hres1100ih.html",
+        "https://clerk.house.gov/Votes/202683"
+      ]
+    },
+    "118:H.R. 497": {
+      "intent": "Republican bill ending the federal COVID-19 vaccine requirement for health-care staff. Passed 227-203; Democrats voted 7-203 against, and Salinas was one of the seven Democrats voting yes.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/497/text",
+        "https://klrd.gov/2023/11/16/covid-19-vaccine-mandates-2/"
+      ]
+    },
+    "118:H.Con.Res. 9": {
+      "intent": "Republican messaging resolution early in the new majority. Passed 328-86; Democrats split 109-86, with the liberal benchmark and the progressive bloc voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-concurrent-resolution/9"
+      ]
+    },
+    "119:H.Con.Res. 58": {
+      "intent": "Sponsored by Rep. María Elvira Salazar (R-Fla.) and passed hours before NYC Mayor-elect Zohran Mamdani, a democratic socialist, met President Trump at the White House. Passed 285-98; Democrats split 86-98.",
+      "sources": [
+        "https://time.com/7335809/house-denounces-socialism-mamdani-trump-meeting/",
+        "https://salazar.house.gov/media/press-releases/house-passes-rep-salazars-resolution-denouncing-horrors-socialism"
+      ]
+    },
+    "118:H.J.Res. 24": {
+      "intent": "Sponsored by Oversight Chair James Comer (R-Ky.). Passed the House 260-162 (Democrats 42-162) but never became law; D.C.'s non-citizen voting law took effect in February 2023, which later prompted H.R. 192 and H.R. 884.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-joint-resolution/24",
+        "https://www.congress.gov/bill/119th-congress/house-bill/884"
+      ]
+    },
+    "118:H.J.Res. 26": {
+      "intent": "Passed the House 250-173 with 31 Democrats, including Salinas, voting yes. President Biden signed it on March 20, 2023 (Public Law 118-1), overriding the D.C. Council's rewrite of its criminal code.",
+      "sources": [
+        "https://www.govinfo.gov/app/details/PLAW-118publ1"
+      ]
+    },
+    "118:H.R. 2494": {
+      "intent": "Brought up during Police Week 2023. According to the CRS summary, it covers assaults on firefighters and other first responders as well as police, and reaches people who only admit to the offense's elements. Passed 255-175; Democrats voted 36-175 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/2494"
+      ]
+    },
+    "118:H.R. 467": {
+      "intent": "Passed 289-133 in May 2023; Democrats split 74-132. A later version (S. 331) became law in July 2025.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/467"
+      ]
+    },
+    "119:H.R. 27": {
+      "intent": "Passed 312-108 in February 2025; Democrats split 98-107. The Senate version (S. 331) became law that July.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/27"
+      ]
+    },
+    "119:S. 331": {
+      "intent": "Final House passage, 321-104, sending it to President Trump, who signed it on July 16, 2025 (Public Law 119-26). Democrats split almost evenly, 104-103.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/senate-bill/331/all-info",
+        "https://www.govinfo.gov/app/details/PLAW-119publ26"
+      ]
+    },
+    "118:H.R. 6976": {
+      "intent": "Republican immigration-enforcement bill. Passed 274-150 in January 2024; Democrats voted 59-150 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6976/text",
+        "https://clerk.house.gov/Votes/202431"
+      ]
+    },
+    "118:H.R. 7521": {
+      "intent": "Written by China Select Committee Chair Mike Gallagher (R-Wis.) and ranking Democrat Raja Krishnamoorthi (D-Ill.), who cited national-security risks from Chinese ownership; TikTok argued it violated its 170 million U.S. users' First Amendment rights. Passed 352-65, with 50 Democrats and 15 Republicans against; a revised version became law in April 2024 inside the foreign-aid package.",
+      "sources": [
+        "https://www.nbcnews.com/politics/congress/house-likely-pass-bill-ban-tiktok-sending-senate-rcna142797",
+        "https://www.npr.org/2024/03/13/1237501725/house-vote-tiktok-ban"
+      ]
+    },
+    "118:H.Res. 1102": {
+      "intent": "The final $1.2 trillion package for fiscal 2024, passed 286-134 to avert a partial government shutdown; 101 Republicans and all but 22 Democrats voted yes, and President Biden signed it.",
+      "sources": [
+        "https://rollcall.com/2024/03/22/house-passes-sweeping-fiscal-2024-spending-package/",
+        "https://www.npr.org/2024/03/22/1240148684/house-government-shutdown"
+      ]
+    },
+    "118:H.R. 6408": {
+      "intent": "Sponsored by Rep. David Kustoff (R-Tenn.). Passed 382-11 under suspension in April 2024. The same mechanism was folded into H.R. 9495 that November, which most Democrats, including Salinas, then opposed.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6408/all-info"
+      ]
+    },
+    "118:H.R. 8038": {
+      "intent": "The fourth bill in Speaker Johnson's April 2024 foreign-aid package. Passed 360-58, then combined with the Israel, Ukraine and Indo-Pacific aid bills and enacted in April 2024.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/8038"
+      ]
+    },
+    "118:H.R. 8034": {
+      "intent": "Part of Speaker Johnson's April 2024 foreign-aid package; it also included about $9 billion in humanitarian aid for Gaza and other crises. Passed 366-58, with 37 Democrats and 21 Republicans against, and was enacted with the rest of the package.",
+      "sources": [
+        "https://www.yahoo.com/news/house-passes-israel-aid-bill-183939470.html",
+        "https://clerk.house.gov/Votes/2024152"
+      ]
+    },
+    "118:H.R. 6090": {
+      "intent": "Sponsored by Rep. Mike Lawler (R-N.Y.) with Rep. Josh Gottheimer (D-N.J.), and brought up during the spring 2024 campus protests over the Gaza war. Passed 320-91; 70 Democrats voted no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6090/text",
+        "https://www.congress.gov/congressional-record/volume-170/issue-75/house-section/article/H2790-1"
+      ]
+    },
+    "118:H.R. 7343": {
+      "intent": "Sponsored by Rep. Jeff Van Drew (R-N.J.) and brought up during Police Week 2024. Passed 265-148; Democrats voted 54-148 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/7343",
+        "https://rules.house.gov/bill/118/hr-7343"
+      ]
+    },
+    "118:H.R. 192": {
+      "intent": "Republican response to D.C.'s 2022 non-citizen local-voting law. Passed 262-143; Democrats voted 52-143 against. The liberal benchmark did not vote, so the curated reading sets the position.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/192"
+      ]
+    },
+    "119:H.R. 884": {
+      "intent": "Sponsored by Rep. August Pfluger (R-Texas) to repeal D.C.'s 2022 non-citizen local-voting law. Passed 266-148 with one present; Democrats voted 56-148 against.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/884"
+      ]
+    },
+    "118:H.R. 7909": {
+      "intent": "Republican immigration-enforcement bill. Passed 266-158 in September 2024; all 158 no votes were Democrats (Democrats split 51-158).",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/7909",
+        "https://clerk.house.gov/Votes/2024429"
+      ]
+    },
+    "119:H.R. 30": {
+      "intent": "Reintroduced in the first weeks of the 119th Congress. Passed 274-145; Democrats voted 61-145 against.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/30"
+      ]
+    },
+    "119:H.R. 5184": {
+      "intent": "Sponsored by Rep. Erin Houchin (R-Ind.), who framed it as cutting red tape to lower housing costs. Passed 263-147; Democrats voted 57-147 against.",
+      "sources": [
+        "https://houchin.house.gov/media/press-releases/house-passes-houchins-affordable-homes-act-cut-red-tape-and-lower-housing"
+      ]
+    }
+  },
+  "votes": {
+    "2023-395": {
+      "what": "Motion to begin formal House-Senate negotiations (a conference committee) on the fiscal 2024 defense bill (NDAA).",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/2670"
+      ]
+    },
+    "2023-179": {
+      "what": "Rep. Chris Smith's amendment to the Republican energy package requiring a GAO study of whether environmental review of offshore wind projects is sufficient.",
+      "intent": "Adopted 244-189; Democrats voted 29-181 against.",
+      "sources": [
+        "https://www.congress.gov/amendment/118th-congress/house-amendment/166"
+      ]
+    },
+    "2024-144": {
+      "what": "Rep. Zach Nunn's amendment requiring the Treasury to report to Congress on all Iranian government assets worth over $5 million and list every license and sanctions exemption involving Iran.",
+      "intent": "Adopted 249-167; Democrats voted 43-166 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/8038/amendments"
+      ]
+    },
+    "2023-174": {
+      "what": "Rep. Bruce Westerman's amendment barring the Chinese Communist Party, or anyone acting for it, from acquiring American farmland or land used for renewable-energy production.",
+      "intent": "Adopted 407-26; all 26 no votes were Democrats.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/1/amendments"
+      ]
+    },
+    "2023-177": {
+      "what": "Rep. Andy Ogles's amendment barring companies owned by or subject to China's government from acquiring federal oil and gas leases or hardrock mining claims.",
+      "intent": "Adopted 405-24; all 24 no votes were Democrats.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/1/all-actions"
+      ]
+    },
+    "2023-223": {
+      "what": "Rep. Lauren Boebert's amendment requiring DHS to publish an annual report on the number of immigrants deported for assaulting a police officer.",
+      "intent": "Adopted 303-126; Democrats split 84-126.",
+      "sources": [
+        "https://democraticwhip.house.gov/floor-resources/amendment-tracker/hr-2494-police-act-2023"
+      ]
+    },
+    "2023-226": {
+      "what": "Rep. Anthony D'Esposito's amendment adding language that encourages states to adopt a 'police officers' bill of rights', giving officers under misconduct investigation special protections such as advance notice of complaints, counsel during interviews, and limits on questioning.",
+      "intent": "Adopted 268-156; Democrats voted 62-146 against.",
+      "sources": [
+        "https://www.congress.gov/amendment/118th-congress/house-amendment/181/text"
+      ]
+    },
+    "2023-545": {
+      "what": "Rep. John Garamendi's amendment to bar funding for the W87-1 nuclear warhead modification program.",
+      "intent": "Failed 121-299. Democrats backed it 117-90, while Republicans opposed it 4-209.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/4394/amendments"
+      ]
+    },
+    "2024-26": {
+      "what": "Rep. Anthony D'Esposito's amendment adding financial misconduct involving certain COVID relief loans or grants as a ground for deporting immigrants or barring their entry.",
+      "intent": "Adopted 267-158; Democrats voted 51-158 against.",
+      "sources": [
+        "https://democraticwhip.house.gov/floor-resources/amendment-tracker/hr-6678-consequences-social-security-fraud-act",
+        "https://www.congress.gov/amendment/118th-congress/house-amendment/845"
+      ]
+    },
+    "2024-68": {
+      "what": "Rep. Mike Lawler's amendment clarifying securities-law definitions so startups can pitch investors at 'demo day' events without it counting as a general solicitation.",
+      "intent": "Adopted 278-146; Democrats voted 66-146 against.",
+      "sources": [
+        "https://democraticwhip.house.gov/floor-resources/amendment-tracker/hr-2799-expanding-access-capital-act-2023"
+      ]
+    },
+    "2024-70": {
+      "what": "Rep. Frank Lucas's amendment letting 403(b) retirement plans, used by teachers and nonprofit workers, invest in collective investment trusts and insurance contracts as 401(k)s can.",
+      "intent": "Adopted 301-125; Democrats voted 87-125 against.",
+      "sources": [
+        "https://democraticwhip.house.gov/floor-resources/amendment-tracker/hr-2799-expanding-access-capital-act-2023",
+        "https://www.congress.gov/bill/118th-congress/house-bill/2799/all-actions"
+      ]
+    },
+    "2023-57": {
+      "what": "Rep. Josh Gottheimer's amendment making a set of changes to the Republican bill limiting Strategic Petroleum Reserve drawdowns.",
+      "intent": "Adopted 419-13. Most of the progressive bloc voted yes; the liberal benchmark was among the 10 Democrats voting no.",
+      "sources": [
+        "https://www.congress.gov/amendment/118th-congress/house-amendment/33"
+      ]
+    },
+    "2023-58": {
+      "what": "Rep. Josh Gottheimer's amendment requiring the Energy Secretary to ensure that Strategic Petroleum Reserve drawdown plans do not result in oil sales to Iran, China, North Korea or Russia.",
+      "intent": "Adopted 418-12. Most of the progressive bloc voted yes; the liberal benchmark was among the 10 Democrats voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/21/amendments"
+      ]
+    },
+    "2023-125": {
+      "what": "Rep. Mike Bost's amendment requiring the executive-order inflation estimate to account for spending patterns of military families, rural areas and farm households.",
+      "intent": "Adopted 324-83; Democrats split 115-83.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/347/amendments"
+      ]
+    },
+    "2023-126": {
+      "what": "Rep. Lauren Boebert's amendment requiring the executive-order inflation estimates to be published on the White House budget office's website.",
+      "intent": "Adopted 386-31; all 31 no votes were Democrats.",
+      "sources": [
+        "https://www.congress.gov/amendment/118th-congress/house-amendment/87"
+      ]
+    },
+    "2023-111": {
+      "what": "Rep. Lauren Boebert's amendment requiring the CDC to report to Congress how many visitors were denied entry under the COVID vaccination requirement for foreign travelers.",
+      "intent": "Adopted 253-168; Democrats voted 38-167 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/185/amendments"
+      ]
+    },
+    "2024-277": {
+      "what": "Rep. John James's amendment to the fiscal 2025 defense bill, strengthening report language on South Africa and ordering a full review of the U.S.-South Africa relationship.",
+      "intent": "Adopted 272-144; Democrats voted 61-143 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/8070/amendments"
+      ]
+    },
+    "2023-616": {
+      "what": "Rep. Thomas Massie's amendment to block the Transportation Department from carrying out the 2021 infrastructure law's mandate for impaired-driving prevention technology in new cars, which the amendment called a 'kill switch'.",
+      "intent": "Failed 201-229. Most Republicans backed it (199-19), while Democrats opposed it 2-210; the liberal benchmark was one of the two Democrats voting yes.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/4820/amendments"
+      ]
+    },
+    "2023-442": {
+      "what": "Rep. Lou Correa's amendment shifting $496 million within Customs and Border Protection's budget to hire more CBP officers at ports of entry and more Border Patrol agents.",
+      "intent": "Failed 206-223. Democrats backed it 201-9, while Republicans opposed it 5-214; the liberal benchmark was among the nine Democrats voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/4367/amendments"
+      ]
+    },
+    "2023-461": {
+      "what": "Rep. Matt Rosendale's amendment to cut $8.7 billion from the Homeland Security spending bill.",
+      "intent": "Failed 75-347. Eight Democrats, including the liberal benchmark, joined 67 Republicans in voting to cut DHS funding.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/4367/all-actions"
+      ]
+    },
+    "2023-206": {
+      "what": "Rep. Chip Roy's amendment to the rule for the Secure the Border Act (H.R. 2), changing language in H.R. 2 before the House voted on it.",
+      "intent": "Adopted 236-190; Democrats voted 22-188 against.",
+      "sources": [
+        "https://www.congress.gov/amendment/118th-congress/house-amendment/172"
+      ]
+    },
+    "2023-261": {
+      "what": "Rep. Chrissy Houlahan's amendment to the REINS Act raising the threshold for regulations that would need a vote of Congress from $100 million to $1 billion in economic impact, so far fewer rules would be blocked.",
+      "intent": "A Democratic attempt to narrow the bill; it failed 151-285. Democrats backed it 151-62, while Republicans opposed it 0-223; the liberal benchmark voted no.",
+      "sources": [
+        "https://www.congress.gov/amendment/118th-congress/house-amendment/201"
+      ]
+    },
+    "2023-279": {
+      "what": "Rep. Marc Molinaro's amendment requiring the Labor Department to tell employers, especially rural small businesses, about tax-advantaged flexible health-insurance arrangements.",
+      "intent": "Adopted 281-151; Democrats voted 61-150 against.",
+      "sources": [
+        "https://www.congress.gov/amendment/118th-congress/house-amendment/208"
+      ]
+    },
+    "2023-417": {
+      "what": "Rep. Victoria Spartz's amendment barring funds in the agriculture spending bill from going to commodity 'checkoff' programs, the industry-funded marketing programs such as 'Got Milk?'.",
+      "intent": "Failed 49-377 with members of both parties on each side; the liberal benchmark voted yes.",
+      "sources": [
+        "https://www.congress.gov/amendment/118th-congress/house-amendment/330"
+      ]
+    },
+    "2023-431": {
+      "what": "Rep. Chrissy Houlahan's amendment moving $50 million within the Pentagon budget to a Defense Production Act account for an Advanced Defense Capabilities pilot program.",
+      "intent": "Adopted 240-191. Democrats backed it 196-16, and the liberal benchmark was among the 16 Democrats voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/4365/amendments"
+      ]
+    },
+    "2023-297": {
+      "what": "A package of 55 amendments (Nos. 236–290 in House Report 118-141) to the fiscal 2024 defense bill, bundled by Armed Services Chair Mike Rogers.",
+      "intent": "Adopted 399-31 with no votes from 22 Democrats, including most of the progressive bloc, and 9 Republicans.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/2670/all-actions"
+      ]
+    },
+    "2023-361": {
+      "what": "A package of 17 amendments (House Report 118-147, Part A) to the FAA reauthorization, bundled by Transportation Chair Sam Graves.",
+      "intent": "Adopted 348-57; Democrats split 161-38, with the progressive bloc voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/3935/all-actions"
+      ]
+    },
+    "2023-472": {
+      "what": "Del. Stacey Plaskett's amendment to strike a provision of the State Department spending bill barring the government from labeling any U.S. person's communications as misinformation, disinformation or 'malinformation'.",
+      "intent": "Failed 195-236. Democrats backed it 194-18; the liberal benchmark was among the 18 Democrats voting no, siding with keeping the ban on labeling speech.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/4665/amendments"
+      ]
+    },
+    "2023-491": {
+      "what": "Rep. Claudia Tenney's amendment barring funds to move the U.S. Embassy in Israel out of Jerusalem.",
+      "intent": "Adopted 360-67; Democrats split 141-67, with the progressive bloc voting no.",
+      "sources": [
+        "https://www.congress.gov/amendment/118th-congress/house-amendment/478/all-info"
+      ]
+    },
+    "2023-496": {
+      "what": "Rep. Andy Ogles's amendment barring funds for removing Iran's Islamic Revolutionary Guard Corps from the Foreign Terrorist Organization list.",
+      "intent": "Adopted 351-81; Democrats split 131-81, with the progressive bloc voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/4665/amendments"
+      ]
+    },
+    "2023-623": {
+      "what": "Rep. Marc Molinaro's amendment shifting $21 million within the budget to push the Committee on Foreign Investment in the United States (CFIUS) to examine farmland purchases by adversary nations.",
+      "intent": "Adopted 336-86; Democrats split 122-85.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/4664/all-actions"
+      ]
+    },
+    "2023-669": {
+      "what": "Rep. Mike Lawler's amendment barring funds in the education spending bill from going to colleges that authorize, fund or support any event 'promoting antisemitism' on campus.",
+      "intent": "Adopted 373-54; Democrats split 155-53, with the progressive bloc voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/5894/all-actions"
+      ]
+    },
+    "2023-680": {
+      "what": "Rep. Brian Fitzpatrick's amendment adding findings that condemn Hamas and Iran-backed groups for using 'human shields' and state that only their unconditional surrender will save civilian lives.",
+      "intent": "Adopted 412-11. The liberal benchmark did not vote, so the progressive bloc's opposition set the benchmark position.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/5961/all-actions"
+      ]
+    },
+    "2023-698": {
+      "what": "Rep. Marc Molinaro's amendment requiring foreign donors to U.S. colleges to disclose any ties to designated foreign terrorist organizations, including Hamas.",
+      "intent": "Adopted 372-39; all 39 no votes were Democrats, including the progressive bloc.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/5933/all-actions"
+      ]
+    },
+    "2026-29": {
+      "what": "Rep. Bill Huizenga's amendment requiring the Government Accountability Office to publish a study on brokerage accounts.",
+      "intent": "Added to the Protecting Prudent Investment of Retirement Savings Act. Adopted 395-22; all 22 no votes were Democrats.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2988/all-actions"
+      ]
+    },
+    "2026-146": {
+      "what": "Rep. Glenn Grothman's amendment requiring the Agriculture Department to report to Congress, once pilot programs restricting what SNAP benefits can buy are finished, on how the restrictions worked and what it recommends.",
+      "intent": "Adopted 416-8. The liberal benchmark and the whole progressive bloc voted yes; Salinas was among the seven Democrats voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7567/all-info",
+        "https://rules.house.gov/bill/119/hr-7567"
+      ]
+    },
+    "2026-275": {
+      "what": "Rep. Pat Harrigan's amendment to the fiscal 2027 defense bill banning automated speed-enforcement cameras on military bases.",
+      "intent": "Adopted 232-199; Democrats voted 17-196 against, but the liberal benchmark and four of the seven progressive-bloc members voted yes.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions"
+      ]
+    },
+    "2024-142": {
+      "what": "The rule setting up separate House votes on Speaker Johnson's April 2024 foreign-aid package: Israel aid (H.R. 8034), Ukraine aid (H.R. 8035), Indo-Pacific aid (H.R. 8036), and a sidecar bill with the TikTok divestiture and new sanctions (H.R. 8038).",
+      "intent": "Adopted 316-94 only because Democrats supplied most of the votes (165-39) while Republicans split 151-55. The liberal benchmark and the progressive bloc voted no.",
+      "sources": [
+        "https://rules.house.gov/bill/118/hr-8035",
+        "https://clerk.house.gov/Votes/2024142"
+      ]
+    }
+  }
+}
