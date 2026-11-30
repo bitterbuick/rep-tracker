@@ -166,7 +166,7 @@ Each vote on the dashboard can carry three plain-language lines:
 
 Explanations are keyed by measure (`<congress>:<bill>`) or, for amendments and
 motions, by roll call (`<year>-<roll>`). Every vote where she broke from the benchmark
-has a "what it does" line. Amendment purposes come from congress.gov's official
+has both a "what it does" and a "why it came up" line. Amendment purposes come from congress.gov's official
 amendment descriptions.
 
 ### Caveats

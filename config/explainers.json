@@ -585,6 +585,149 @@
         "https://www.govinfo.gov/content/pkg/BILLS-119hres1100ih/xhtml/BILLS-119hres1100ih.html",
         "https://clerk.house.gov/Votes/202683"
       ]
+    },
+    "118:H.R. 497": {
+      "intent": "Republican bill ending the federal COVID-19 vaccine requirement for health-care staff. Passed 227-203; Democrats voted 7-203 against, and Salinas was one of the seven Democrats voting yes.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/497/text",
+        "https://klrd.gov/2023/11/16/covid-19-vaccine-mandates-2/"
+      ]
+    },
+    "118:H.Con.Res. 9": {
+      "intent": "Republican messaging resolution early in the new majority. Passed 328-86; Democrats split 109-86, with the liberal benchmark and the progressive bloc voting no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-concurrent-resolution/9"
+      ]
+    },
+    "119:H.Con.Res. 58": {
+      "intent": "Sponsored by Rep. María Elvira Salazar (R-Fla.) and passed hours before NYC Mayor-elect Zohran Mamdani, a democratic socialist, met President Trump at the White House. Passed 285-98; Democrats split 86-98.",
+      "sources": [
+        "https://time.com/7335809/house-denounces-socialism-mamdani-trump-meeting/",
+        "https://salazar.house.gov/media/press-releases/house-passes-rep-salazars-resolution-denouncing-horrors-socialism"
+      ]
+    },
+    "118:H.J.Res. 24": {
+      "intent": "Sponsored by Oversight Chair James Comer (R-Ky.). Passed the House 260-162 (Democrats 42-162) but never became law; D.C.'s non-citizen voting law took effect in February 2023, which later prompted H.R. 192 and H.R. 884.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-joint-resolution/24",
+        "https://www.congress.gov/bill/119th-congress/house-bill/884"
+      ]
+    },
+    "118:H.J.Res. 26": {
+      "intent": "Passed the House 250-173 with 31 Democrats, including Salinas, voting yes. President Biden signed it on March 20, 2023 (Public Law 118-1), overriding the D.C. Council's rewrite of its criminal code.",
+      "sources": [
+        "https://www.govinfo.gov/app/details/PLAW-118publ1"
+      ]
+    },
+    "118:H.R. 2494": {
+      "intent": "Brought up during Police Week 2023. According to the CRS summary, it covers assaults on firefighters and other first responders as well as police, and reaches people who only admit to the offense's elements. Passed 255-175; Democrats voted 36-175 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/2494"
+      ]
+    },
+    "118:H.R. 467": {
+      "intent": "Passed 289-133 in May 2023; Democrats split 74-132. A later version (S. 331) became law in July 2025.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/467"
+      ]
+    },
+    "119:H.R. 27": {
+      "intent": "Passed 312-108 in February 2025; Democrats split 98-107. The Senate version (S. 331) became law that July.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/27"
+      ]
+    },
+    "119:S. 331": {
+      "intent": "Final House passage, 321-104, sending it to President Trump, who signed it on July 16, 2025 (Public Law 119-26). Democrats split almost evenly, 104-103.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/senate-bill/331/all-info",
+        "https://www.govinfo.gov/app/details/PLAW-119publ26"
+      ]
+    },
+    "118:H.R. 6976": {
+      "intent": "Republican immigration-enforcement bill. Passed 274-150 in January 2024; Democrats voted 59-150 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6976/text",
+        "https://clerk.house.gov/Votes/202431"
+      ]
+    },
+    "118:H.R. 7521": {
+      "intent": "Written by China Select Committee Chair Mike Gallagher (R-Wis.) and ranking Democrat Raja Krishnamoorthi (D-Ill.), who cited national-security risks from Chinese ownership; TikTok argued it violated its 170 million U.S. users' First Amendment rights. Passed 352-65, with 50 Democrats and 15 Republicans against; a revised version became law in April 2024 inside the foreign-aid package.",
+      "sources": [
+        "https://www.nbcnews.com/politics/congress/house-likely-pass-bill-ban-tiktok-sending-senate-rcna142797",
+        "https://www.npr.org/2024/03/13/1237501725/house-vote-tiktok-ban"
+      ]
+    },
+    "118:H.Res. 1102": {
+      "intent": "The final $1.2 trillion package for fiscal 2024, passed 286-134 to avert a partial government shutdown; 101 Republicans and all but 22 Democrats voted yes, and President Biden signed it.",
+      "sources": [
+        "https://rollcall.com/2024/03/22/house-passes-sweeping-fiscal-2024-spending-package/",
+        "https://www.npr.org/2024/03/22/1240148684/house-government-shutdown"
+      ]
+    },
+    "118:H.R. 6408": {
+      "intent": "Sponsored by Rep. David Kustoff (R-Tenn.). Passed 382-11 under suspension in April 2024. The same mechanism was folded into H.R. 9495 that November, which most Democrats, including Salinas, then opposed.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6408/all-info"
+      ]
+    },
+    "118:H.R. 8038": {
+      "intent": "The fourth bill in Speaker Johnson's April 2024 foreign-aid package. Passed 360-58, then combined with the Israel, Ukraine and Indo-Pacific aid bills and enacted in April 2024.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/8038"
+      ]
+    },
+    "118:H.R. 8034": {
+      "intent": "Part of Speaker Johnson's April 2024 foreign-aid package; it also included about $9 billion in humanitarian aid for Gaza and other crises. Passed 366-58, with 37 Democrats and 21 Republicans against, and was enacted with the rest of the package.",
+      "sources": [
+        "https://www.yahoo.com/news/house-passes-israel-aid-bill-183939470.html",
+        "https://clerk.house.gov/Votes/2024152"
+      ]
+    },
+    "118:H.R. 6090": {
+      "intent": "Sponsored by Rep. Mike Lawler (R-N.Y.) with Rep. Josh Gottheimer (D-N.J.), and brought up during the spring 2024 campus protests over the Gaza war. Passed 320-91; 70 Democrats voted no.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/6090/text",
+        "https://www.congress.gov/congressional-record/volume-170/issue-75/house-section/article/H2790-1"
+      ]
+    },
+    "118:H.R. 7343": {
+      "intent": "Sponsored by Rep. Jeff Van Drew (R-N.J.) and brought up during Police Week 2024. Passed 265-148; Democrats voted 54-148 against.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/7343",
+        "https://rules.house.gov/bill/118/hr-7343"
+      ]
+    },
+    "118:H.R. 192": {
+      "intent": "Republican response to D.C.'s 2022 non-citizen local-voting law. Passed 262-143; Democrats voted 52-143 against. The liberal benchmark did not vote, so the curated reading sets the position.",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/192"
+      ]
+    },
+    "119:H.R. 884": {
+      "intent": "Sponsored by Rep. August Pfluger (R-Texas) to repeal D.C.'s 2022 non-citizen local-voting law. Passed 266-148 with one present; Democrats voted 56-148 against.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/884"
+      ]
+    },
+    "118:H.R. 7909": {
+      "intent": "Republican immigration-enforcement bill. Passed 266-158 in September 2024; all 158 no votes were Democrats (Democrats split 51-158).",
+      "sources": [
+        "https://www.congress.gov/bill/118th-congress/house-bill/7909",
+        "https://clerk.house.gov/Votes/2024429"
+      ]
+    },
+    "119:H.R. 30": {
+      "intent": "Reintroduced in the first weeks of the 119th Congress. Passed 274-145; Democrats voted 61-145 against.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/30"
+      ]
+    },
+    "119:H.R. 5184": {
+      "intent": "Sponsored by Rep. Erin Houchin (R-Ind.), who framed it as cutting red tape to lower housing costs. Passed 263-147; Democrats voted 57-147 against.",
+      "sources": [
+        "https://houchin.house.gov/media/press-releases/house-passes-houchins-affordable-homes-act-cut-red-tape-and-lower-housing"
+      ]
     }
   },
   "votes": {
@@ -847,6 +990,14 @@
       "intent": "Adopted 232-199; Democrats voted 17-196 against, but the liberal benchmark and four of the seven progressive-bloc members voted yes.",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions"
+      ]
+    },
+    "2024-142": {
+      "what": "The rule setting up separate House votes on Speaker Johnson's April 2024 foreign-aid package: Israel aid (H.R. 8034), Ukraine aid (H.R. 8035), Indo-Pacific aid (H.R. 8036), and a sidecar bill with the TikTok divestiture and new sanctions (H.R. 8038).",
+      "intent": "Adopted 316-94 only because Democrats supplied most of the votes (165-39) while Republicans split 151-55. The liberal benchmark and the progressive bloc voted no.",
+      "sources": [
+        "https://rules.house.gov/bill/118/hr-8035",
+        "https://clerk.house.gov/Votes/2024142"
       ]
     }
   }
