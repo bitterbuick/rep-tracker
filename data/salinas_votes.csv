@@ -1,4 +1,4 @@
-year,roll,date,time,congress,session,bill,question,subject,amendment_author,vote_type,salinas_vote,aoc_vote,bloc_yea,bloc_nay,dem_yea,dem_nay,dem_present,dem_nv,rep_yea,rep_nay,rep_present,rep_nv,ind_yea,ind_nay,ind_present,ind_nv,total_yea,total_nay,total_present,total_nv,party_breakdown,result,passed
+year,roll,date,time,congress,session,bill,question,subject,amendment_author,vote_type,salinas_vote,benchmark_vote,bloc_yea,bloc_nay,dem_yea,dem_nay,dem_present,dem_nv,rep_yea,rep_nay,rep_present,rep_nv,ind_yea,ind_nay,ind_present,ind_nv,total_yea,total_nay,total_present,total_nv,party_breakdown,result,passed
 2023,1,2023-01-03,12:28 PM,118,1st,QUORUM,Call By States,,,QUORUM,Present,Present,0,0,0,0,212,1,0,0,222,0,0,0,0,0,0,0,434,1,D 0-0; R 0-0; I 0-0,Passed,Pass
 2023,2,2023-01-03,1:39 PM,118,1st,,Election of the Speaker,,,YEA-AND-NAY,Jeffries,Jeffries,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,D 0-0; R 0-0; I 0-0,Jeffries,Fail
 2023,3,2023-01-03,3:16 PM,118,1st,,Election of the Speaker,,,YEA-AND-NAY,Jeffries,Jeffries,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,D 0-0; R 0-0; I 0-0,Jeffries,Fail

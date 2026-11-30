@@ -9,7 +9,8 @@ data/salinas_votes.json and only new roll numbers are requested on re-runs.
 Pass --full to refetch everything (e.g. to pick up vote corrections).
 
 The votes of the progressive benchmark members listed in
-config/benchmarks.json (AOC plus a small bloc) are recorded on every roll call
+config/benchmarks.json (the liberal benchmark member plus a small bloc) are
+recorded on every roll call
 under "benchmark_votes". Records that predate a benchmark change are refetched
 automatically, so editing that file needs no --full run.
 
@@ -84,7 +85,7 @@ CSV_COLUMNS = [
     "amendment_author",
     "vote_type",
     "salinas_vote",
-    "aoc_vote",
+    "benchmark_vote",
     "bloc_yea",
     "bloc_nay",
     "dem_yea",
@@ -254,7 +255,8 @@ NAY_WORDS = ("Nay", "No")
 def add_benchmark_summary(record):
     """Flat CSV-friendly columns derived from benchmark_votes."""
     bv = record.get("benchmark_votes", {})
-    record["aoc_vote"] = bv.get(PRIMARY_ID, "")
+    record.pop("aoc_vote", None)  # pre-rename field
+    record["benchmark_vote"] = bv.get(PRIMARY_ID, "")
     bloc = [v for mid, v in bv.items() if mid != PRIMARY_ID]
     record["bloc_yea"] = sum(v in YEA_WORDS for v in bloc)
     record["bloc_nay"] = sum(v in NAY_WORDS for v in bloc)
@@ -330,6 +332,11 @@ def main():
 
     current_year = datetime.date.today().year
     added = 0
+
+    # Re-derive the flat benchmark columns (also migrates old field names).
+    for v in existing:
+        if "benchmark_votes" in v:
+            add_benchmark_summary(v)
 
     # Refetch records captured before the current benchmark roster existed.
     stale = [v for v in existing if needs_benchmark_refresh(v)]

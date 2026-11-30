@@ -17,7 +17,8 @@ Reading each roll call
                     amendment, not what it does.
   progressive       the Yea/Nay a progressive casts on this roll call, from (in
   position          order) a per-vote override, a curated measure stance
-                    translated through polarity, AOC's recorded vote, or the
+                    translated through polarity, the liberal benchmark member's
+                    recorded vote, or the
                     majority of the progressive bloc (config/benchmarks.json).
   alignment         Aligned / Misaligned / Abstained / Unbenchmarked / No stance
 
@@ -52,7 +53,7 @@ OUT_CSV = DATA_DIR / "salinas_votes_scored.csv"
 
 BASE_COLUMNS = [
     "year", "roll", "date", "time", "congress", "session", "bill", "question",
-    "subject", "amendment_author", "vote_type", "salinas_vote", "aoc_vote",
+    "subject", "amendment_author", "vote_type", "salinas_vote", "benchmark_vote",
     "bloc_yea", "bloc_nay",
     "dem_yea", "dem_nay", "dem_present", "dem_nv",
     "rep_yea", "rep_nay", "rep_present", "rep_nv",
@@ -280,15 +281,16 @@ def consequence(v, her):
 
 
 def benchmark_position(v, primary_id):
-    """AOC's Yea/Nay, else a clear bloc majority. Returns (position, source, left_split)."""
+    """The liberal benchmark's Yea/Nay, else a clear bloc majority.
+    Returns (position, source, left_split)."""
     bv = v.get("benchmark_votes") or {}
-    aoc = yn(bv.get(primary_id, v.get("aoc_vote", "")))
+    primary = yn(bv.get(primary_id, v.get("benchmark_vote", "")))
     bloc = [yn(x) for mid, x in bv.items() if mid != primary_id]
     bloc = [x for x in bloc if x]
     yea, nay = bloc.count("Yea"), bloc.count("Nay")
-    if aoc:
-        dissent = nay if aoc == "Yea" else yea
-        return aoc, "AOC", dissent >= 2
+    if primary:
+        dissent = nay if primary == "Yea" else yea
+        return primary, "benchmark", dissent >= 2
     if len(bloc) >= 3 and max(yea, nay) * 3 >= len(bloc) * 2:
         return ("Yea" if yea > nay else "Nay"), "bloc", min(yea, nay) >= 2
     return "", "", yea > 0 and nay > 0
@@ -393,8 +395,8 @@ def score_vote(v, ctx):
     elif misleading and single:
         flag = "Title misstates the substance"
     elif (not measure and not rule and not amendment and pol > 0 and position == "Nay"
-          and source in ("AOC", "bloc") and has_branding(v, compiled)):
-        flag = "Pro-sounding title the progressive benchmark opposed: check the text"
+          and source in ("benchmark", "bloc") and has_branding(v, compiled)):
+        flag = "Pro-sounding title the liberal benchmark opposed: check the text"
 
     v.update({
         "risk_domain": domain,
@@ -426,8 +428,8 @@ def summarize(votes):
     aligned = [v for v in scored if v["alignment"] == "Aligned"]
     w_all = sum(v["risk_impact"] for v in scored)
     w_al = sum(v["risk_impact"] for v in aligned)
-    aoc_both = [v for v in votes if yn(v.get("salinas_vote")) and yn(v.get("aoc_vote"))]
-    aoc_agree = sum(yn(v["salinas_vote"]) == yn(v["aoc_vote"]) for v in aoc_both)
+    both = [v for v in votes if yn(v.get("salinas_vote")) and yn(v.get("benchmark_vote"))]
+    agree = sum(yn(v["salinas_vote"]) == yn(v["benchmark_vote"]) for v in both)
     by_domain = {}
     for v in scored:
         d = by_domain.setdefault(v["risk_domain"], {"aligned": 0, "misaligned": 0})
@@ -438,8 +440,8 @@ def summarize(votes):
         "misaligned": len(scored) - len(aligned),
         "alignment_rate": round(len(aligned) / len(scored), 4) if scored else None,
         "stakes_weighted_alignment": round(w_al / w_all, 4) if w_all else None,
-        "aoc_shared_votes": len(aoc_both),
-        "aoc_agreement": round(aoc_agree / len(aoc_both), 4) if aoc_both else None,
+        "benchmark_shared_votes": len(both),
+        "benchmark_agreement": round(agree / len(both), 4) if both else None,
         "bands": dict(Counter(v["risk_band"] for v in votes)),
         "by_domain": by_domain,
     }
@@ -463,14 +465,16 @@ def main():
     for v in payload["votes"]:
         score_vote(v, ctx)
 
+    # Published data names no benchmark member: the dashboard shows the
+    # reference only as "the liberal benchmark".
     payload["benchmark"] = {
-        "primary": bench["primary"],
-        "bloc": bench.get("bloc", []),
+        "label": bench["primary"].get("label", "Liberal benchmark"),
+        "bloc_size": len(bench.get("bloc", [])),
         "platform_reference": "Zohran Mamdani (NYC mayor) - platform informs domains and stakes; casts no House votes",
     }
     payload["risk_method"] = (
         "Progressive-alignment matrix. Direction: per-vote override > curated measure stance "
-        "(config/bill_stances.json, translated through question polarity) > AOC's recorded vote > "
+        "(config/bill_stances.json, translated through question polarity) > the liberal benchmark's recorded vote > "
         "progressive-bloc majority. Impact = stakes of the measure (curated, else keyword rubric "
         "config/risk_rubric.json). Likelihood = consequence of her vote (legislative stage if her "
         "side prevailed, 1 if it lost, +1 if crossover Democrats were decisive). Score = impact x "
@@ -492,7 +496,7 @@ def main():
     print(f"Scored {len(payload['votes'])} votes -> {OUT_CSV.name}, {OUT_JSON.name}")
     print(f"  benchmarked {s['benchmarked_votes']}: aligned {s['aligned']}, misaligned {s['misaligned']} "
           f"({pct(s['alignment_rate'])}; stakes-weighted {pct(s['stakes_weighted_alignment'])})")
-    print(f"  AOC agreement {pct(s['aoc_agreement'])} over {s['aoc_shared_votes']} shared Yea/Nay votes")
+    print(f"  benchmark agreement {pct(s['benchmark_agreement'])} over {s['benchmark_shared_votes']} shared Yea/Nay votes")
     order = ["Critical", "High", "Moderate", "Low", "Aligned", "Not scored"]
     print("  bands:", {b: s["bands"].get(b, 0) for b in order})
     conflicts = [v for v in payload["votes"] if v["benchmark_conflict"]]

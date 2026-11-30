@@ -202,7 +202,7 @@ footer a { color: var(--text-secondary); }
   <header class="site">
     <h1>Andrea Salinas — House Voting Record</h1>
     <div class="sub">Democrat · Oregon 6th District · Bioguide S001226</div>
-    <div class="sub" style="font-size:.82rem">Benchmarked against Rep. Alexandria Ocasio-Cortez's recorded votes (progressive-bloc fallback) · Zohran Mamdani's platform informs policy stakes</div>
+    <div class="sub" style="font-size:.82rem">Benchmarked against the liberal benchmark's recorded votes (progressive-bloc fallback) · Zohran Mamdani's platform informs policy stakes</div>
     <div class="meta" id="updated">Loading…</div>
   </header>
 
@@ -220,7 +220,7 @@ footer a { color: var(--text-secondary); }
       <option value="with">Voted with Democrats</option>
       <option value="broke">Broke with Democrats</option>
     </select>
-    <select id="bandFilter" aria-label="Filter by progressive benchmark">
+    <select id="bandFilter" aria-label="Filter by liberal benchmark">
       <option value="">Benchmark: all</option>
       <option value="broke">Broke from benchmark</option>
       <option value="Critical">Breaks: Critical</option>
@@ -246,9 +246,9 @@ footer a { color: var(--text-secondary); }
       <div class="tile"><div class="label">Broke with party</div><div class="value" id="kBroke">–</div><div class="note">votes against Dem majority</div></div>
     </section>
 
-    <div class="section-label" id="benchLabel">Progressive benchmark</div>
-    <section class="kpis bench" aria-label="Progressive benchmark statistics">
-      <div class="tile"><div class="label">AOC agreement</div><div class="value" id="kAoc">–</div><div class="note" id="kAocNote">shared Yea/Nay votes</div></div>
+    <div class="section-label" id="benchLabel">Liberal benchmark</div>
+    <section class="kpis bench" aria-label="Liberal benchmark statistics">
+      <div class="tile"><div class="label">Benchmark agreement</div><div class="value" id="kBench">–</div><div class="note" id="kBenchNote">shared Yea/Nay votes with the liberal benchmark</div></div>
       <div class="tile"><div class="label">Stakes-weighted alignment</div><div class="value" id="kAlign">–</div><div class="note">with the progressive position, weighted by stakes</div></div>
       <div class="tile"><div class="label">Breaks from benchmark</div><div class="value" id="kBreaks">–</div><div class="note" id="kBreaksNote">votes against the progressive position</div></div>
       <div class="tile"><div class="label">High / Critical breaks</div><div class="value" id="kHC">–</div><div class="note">stakes × consequence ≥ 10</div></div>
@@ -301,7 +301,7 @@ footer a { color: var(--text-secondary); }
     </div>
 
     <section class="card" id="hrCard">
-      <h2>Highest-risk breaks from the progressive benchmark</h2>
+      <h2>Highest-risk breaks from the liberal benchmark</h2>
       <p class="desc" id="hrDesc"></p>
       <div class="vote-list" id="hrList"></div>
       <button class="morebtn" id="hrMore" hidden>Show more</button>
@@ -336,7 +336,7 @@ footer a { color: var(--text-secondary); }
     <footer>
       Source: <a href="https://clerk.house.gov/Votes" rel="noopener">Clerk of the U.S. House — roll-call vote XML (EVS)</a>.
       Refreshed daily via GitHub Actions. “Party unity” compares her Yea/Nay votes with the majority position of voting House Democrats on each roll call; quorum calls and votes where she did not vote Yea/Nay are excluded from unity math.
-      The progressive-alignment matrix is a transparent, openly normative heuristic. The progressive position on each roll call comes from, in order: a per-vote override, a curated reading of the measure (translated per question: Yea on passage advances a bill, Yea on a motion to recommit, table, or refer obstructs it), Rep. Ocasio-Cortez's recorded vote, or the majority of a progressive bloc (Omar, Tlaib, Pressley, Lee, Ramirez, Casar, Jayapal). Stakes come from the curated reading or an editable keyword rubric whose domains follow AOC's and Zohran Mamdani's platforms. Consequence is the legislative stage of the question when her side prevailed (1 when it lost, +1 when crossover Democrats decided the outcome; opinion-only resolutions count as procedural). Score = stakes × consequence on her breaks only. Amendment votes carry no description in the Clerk feed, so their direction rests on the benchmark votes alone. The benchmark is a lens, not a neutral fact: AOC's own votes are sometimes contested on the left. Rubric, curated readings, benchmarks, and overrides live in the repo's <code>config/</code> folder.
+      The progressive-alignment matrix is a transparent, openly normative heuristic. The progressive position on each roll call comes from, in order: a per-vote override, a curated reading of the measure (translated per question: Yea on passage advances a bill, Yea on a motion to recommit, table, or refer obstructs it), the liberal benchmark's recorded vote, or the majority of a seven-member progressive bloc. Stakes come from the curated reading or an editable keyword rubric whose domains follow the liberal benchmark's and Zohran Mamdani's platforms. Consequence is the legislative stage of the question when her side prevailed (1 when it lost, +1 when crossover Democrats decided the outcome; opinion-only resolutions count as procedural). Score = stakes × consequence on her breaks only. Amendment votes carry no description in the Clerk feed, so their direction rests on the benchmark votes alone. The benchmark is a lens, not a neutral fact: its own votes are sometimes contested on the left. Rubric, curated readings, benchmarks, and overrides live in the repo's <code>config/</code> folder.
       This is an independent, unofficial tracker.
     </footer>
   </main>
@@ -377,8 +377,8 @@ fetch("data/salinas_votes_scored.json")
       document.querySelector(".kpis.bench").hidden = true;
     } else {
       const b = payload.benchmark || {};
-      if (b.primary) document.getElementById("benchLabel").textContent =
-        "Progressive benchmark · " + b.primary.name + (b.bloc && b.bloc.length ? " + " + b.bloc.length + "-member bloc fallback" : "");
+      document.getElementById("benchLabel").textContent =
+        (b.label || "Liberal benchmark") + " · recorded votes" + (b.bloc_size ? ", with a " + b.bloc_size + "-member progressive-bloc fallback" : "");
     }
     document.getElementById("updated").textContent =
       "Data through " + (ALL.length ? ALL[ALL.length - 1].date : "–") +
@@ -408,10 +408,10 @@ function annotate(v) {
   const passed = v.passed === "Pass";
   const winningSide = passed ? "Yea" : "Nay";
   const prevailed = herDir ? (herDir === winningSide) : null;
-  const aocDir = (v.aoc_vote === "Yea" || v.aoc_vote === "Aye") ? "Yea"
-               : (v.aoc_vote === "Nay" || v.aoc_vote === "No") ? "Nay" : "";
+  const benchDir = (v.benchmark_vote === "Yea" || v.benchmark_vote === "Aye") ? "Yea"
+                 : (v.benchmark_vote === "Nay" || v.benchmark_vote === "No") ? "Nay" : "";
   const broke = v.alignment === "Misaligned";
-  return Object.assign({}, v, { demDir, herDir, cast, unityEligible, withParty, month, prevailed, aocDir, broke });
+  return Object.assign({}, v, { demDir, herDir, cast, unityEligible, withParty, month, prevailed, benchDir, broke });
 }
 
 function buildDomainFilter() {
@@ -512,14 +512,14 @@ function renderCharts(data) {
 }
 
 function renderBenchKPIs(data) {
-  const both = data.filter(v => v.herDir && v.aocDir);
-  const agree = both.filter(v => v.herDir === v.aocDir).length;
+  const both = data.filter(v => v.herDir && v.benchDir);
+  const agree = both.filter(v => v.herDir === v.benchDir).length;
   const scored = data.filter(v => v.alignment === "Aligned" || v.broke);
   const wAll = scored.reduce((s, v) => s + v.risk_impact, 0);
   const wAl = scored.filter(v => !v.broke).reduce((s, v) => s + v.risk_impact, 0);
   const breaks = data.filter(v => v.broke);
-  document.getElementById("kAoc").textContent = both.length ? fmtPct(agree / both.length) : "–";
-  document.getElementById("kAocNote").textContent = fmtInt(both.length) + " shared Yea/Nay votes";
+  document.getElementById("kBench").textContent = both.length ? fmtPct(agree / both.length) : "–";
+  document.getElementById("kBenchNote").textContent = fmtInt(both.length) + " shared Yea/Nay votes with the liberal benchmark";
   document.getElementById("kAlign").textContent = wAll ? fmtPct(wAl / wAll) : "–";
   document.getElementById("kBreaks").textContent = fmtInt(breaks.length);
   document.getElementById("kBreaksNote").textContent = "of " + fmtInt(scored.length) + " benchmarked votes";
@@ -843,7 +843,7 @@ function chartMatrix(data) {
   const m = { l: 46, t: 6, b: 40 };
   const cs = Math.min((W - m.l - 6) / 5, 58);
   const H = m.t + cs * 5 + m.b;
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Risk matrix of breaks from the progressive benchmark: stakes by consequence, cell counts" }, host);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Risk matrix of breaks from the liberal benchmark: stakes by consequence, cell counts" }, host);
   for (let i = 5; i >= 1; i--) {
     const y = m.t + (5 - i) * cs;
     el("text", { x: m.l - 8, y: y + cs / 2 + 3.5, "text-anchor": "end", "font-size": 11, fill: css("--text-muted") }, svg).textContent = i;
@@ -1006,10 +1006,10 @@ function voteItem(v) {
   pill.className = "pill " + (v.herDir === "Yea" ? "yea" : v.herDir === "Nay" ? "nay" : vt === "Present" ? "present" : "nv");
   pill.textContent = "Salinas: " + vt;
   badges.appendChild(pill);
-  if (HAS_RISK && v.aoc_vote && v.aoc_vote !== v.salinas_vote) {
+  if (HAS_RISK && v.benchmark_vote && v.benchmark_vote !== v.salinas_vote) {
     const ap = document.createElement("span");
-    ap.className = "pill " + (v.aocDir === "Yea" ? "yea" : v.aocDir === "Nay" ? "nay" : "nv");
-    ap.textContent = "AOC: " + v.aoc_vote;
+    ap.className = "pill " + (v.benchDir === "Yea" ? "yea" : v.benchDir === "Nay" ? "nay" : "nv");
+    ap.textContent = "Liberal benchmark: " + v.benchmark_vote;
     badges.appendChild(ap);
   }
   const res = document.createElement("span");
@@ -1023,7 +1023,7 @@ function voteItem(v) {
     badges.appendChild(bk);
   }
   if (HAS_RISK && (v.alignment === "Aligned" || v.broke)) {
-    const srcLabel = { curated: "curated reading", AOC: "AOC's vote", bloc: "progressive bloc", override: "manual override" }[v.position_source] || v.position_source;
+    const srcLabel = { curated: "curated reading", benchmark: "the liberal benchmark's vote", bloc: "progressive bloc", override: "manual override" }[v.position_source] || v.position_source;
     const ac = document.createElement("span");
     ac.className = v.broke ? "misaligned" : "aligned";
     ac.title = "Progressive position: " + v.progressive_position + " (from " + srcLabel + ")" + (v.left_split ? "; the progressive bloc split on this vote" : "");
